@@ -17,4 +17,4 @@ FrSky/ETHOS names and any visible vendor UI remain their owners' marks.
 
 ## Current native display gallery
 
-The Deck/Digital gallery uses genuine ETHOS 26.1.2 X20RS simulator captures of the stable app. Telemetry readings are controlled illustrations, not recordings from connected hardware. Instruments are native app output; illustrative data are disclosed in captions rather than stamped over the instruments. Production Synthetic preview behavior is unchanged.
+The main Deck and Digital views show VoltDeck 2026.12-v1 in the ETHOS 26.2.1 X20RS-EU simulator. The guide also includes earlier examples from ETHOS 26.1.2 and 26.2.0 RC2. Sensor values and histories are illustrative. See the [image notes](docs/images/README.md) for details.

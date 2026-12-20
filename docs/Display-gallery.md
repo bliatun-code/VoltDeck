@@ -2,7 +2,7 @@
 
 [Home](../README.md) | [Norsk](Visningsgalleri-norsk.md) | [Configuration](Configuration.md)
 
-Genuine **800 × 480 captures from the X20RS simulator, ETHOS 26.1.2**, running stable VoltDeck 2026.10-v9. Instruments and aircraft images are drawn by the app in the simulator. Telemetry values are controlled illustrations; no physical receiver or sensor was connected. The settings beneath each example explain how to configure that view.
+The four main views and the Smart Fuel example show **VoltDeck 2026.12-v1** on the X20RS-EU simulator with ETHOS 26.2.1. All readings are illustrative. The other pictures show earlier menus and display options from 2026.10-v9 on ETHOS 26.1.2. See [image details](images/README.md).
 
 ## Deck and Digital, with and without a picture
 
@@ -18,6 +18,8 @@ Genuine **800 × 480 captures from the X20RS simulator, ETHOS 26.1.2**, running 
 </table>
 
 Choose **Appearance > Display style = Deck / Digital**, then **Image source = Image file / Selected model / Hidden**. These captures use Image file. Selected model uses the same picture area with the ETHOS model image. Only explicit Hidden reallocates that area; an image error does not. Deck is the default. Style and picture choices never change sources or calculation methods.
+
+Deck shows the remaining charge next to the vertical gauge. With **Hidden**, the 30% reserve is also visible. Digital shows input power and current first. Its lower power row can show peak watts and the scale when the main panel already shows live watts.
 
 ## Choices in the app
 
@@ -246,6 +248,14 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 </details>
 
 ## Battery methods
+
+### Smart Fuel
+
+![Smart Fuel at an estimated 60%](images/smart-fuel-start.png)
+
+On a new model, choose LiPo or LiHV, capacity and series cells. Select pack voltage, current and consumption for the same battery. The yellow **ACCEPT PACK** example shows an estimated 60% at connection. At the standard thresholds, **Accept battery...** silences the repeating single beep and turns the indicator green. The estimated amount stays the same. See [Smart Fuel setup](Configuration.md#smart-fuel).
+
+### Other methods
 
 <details>
 <summary>Consumed mAh</summary>

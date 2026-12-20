@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12-v1 - 2026-12-20
+
+- New setups use Smart Fuel for LiPo and LiHV packs. Choose battery type, capacity and cell count on first use. Saved selections are preserved.
+- Smart Fuel combines an idle voltage check with consumed mAh and gives adjustable start warnings. It can resume after current or consumption telemetry drops out while pack voltage stays available.
+- Review sensor status, remap existing links after rediscovery and restore matching source selections from a per-model copy.
+- Deck has a larger charge readout and a reserve marker with the picture hidden. Digital can show peak power in the lower row. Flight log adds time and current at minimum voltage.
+- Back up the model and scripts before upgrading. Earlier versions cannot read the new VD9 and VD10 settings. See [backup and rollback](docs/Configuration.md#backup-and-rollback).
+
 ## 2026.11-v3 - 2026-11-13
 
 - Opening the widget menu or one of its dialogs no longer keeps VoltDeck in memory after you switch to a model without it.

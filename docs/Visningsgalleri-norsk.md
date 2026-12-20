@@ -2,7 +2,7 @@
 
 [Home](../README.md) | [English](Display-gallery.md) | [Oppsett](Konfigurasjon-norsk.md)
 
-Ekte **800 × 480 skjermopptak fra X20RS-simulatoren, ETHOS 26.1.2**, med stabil VoltDeck 2026.10-v9. Instrumentene og modellbildene tegnes av appen i simulatoren. Telemetrien er kontrollerte illustrasjonsdata; det var ingen fysisk mottaker eller sensor tilkoblet. Valgene under hvert bilde forteller hvordan visningen settes opp.
+De fire hovedbildene og Smart Fuel-eksemplet viser **VoltDeck 2026.12-v1** i X20RS-EU-simulatoren med ETHOS 26.2.1. Alle målinger er illustrasjoner. De øvrige bildene viser tidligere valg og menyer fra 2026.10-v9 på ETHOS 26.1.2. Se [bildeoversikten](images/README.md).
 
 ## Deck og Digital, med og uten bilde
 
@@ -18,6 +18,8 @@ Ekte **800 × 480 skjermopptak fra X20RS-simulatoren, ETHOS 26.1.2**, med stabil
 </table>
 
 Velg **Appearance > Display style = Deck / Digital** og deretter **Image source = Image file / Selected model / Hidden**. Bildene her bruker Image file. Selected model gir samme bildeflate med bildet som er valgt i ETHOS-modellen. Bare eksplisitt Hidden omfordeler plassen; en bildefeil gjør ikke det. Deck er standard. Bilde- og stilvalg endrer ingen kilde eller beregningsmetode.
+
+Deck viser gjenværende lading ved siden av den stående batterimåleren. Med **Hidden** vises også reservegrensen på 30 %. Digital viser effekt og strøm øverst. Når effekten allerede vises i hovedfeltet, kan raden nederst vise toppeffekt og skala.
 
 ## Valgene i programmet
 
@@ -246,6 +248,14 @@ Valg: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show =
 </details>
 
 ## Batterimetoder
+
+### Smart Fuel
+
+![Smart Fuel med anslått 60 %](images/smart-fuel-start.png)
+
+På en ny modell velger du LiPo eller LiHV, kapasitet og antall celler. Velg spenning, strøm og forbruk fra samme batteri. I det gule **ACCEPT PACK**-eksemplet er anslaget 60 % ved tilkobling. Med standardgrensene stopper **Accept battery...** det gjentatte enkeltpipet og gjør indikatoren grønn. Anslaget beholdes. Se [oppsett av Smart Fuel](Konfigurasjon-norsk.md#smart-fuel).
+
+### Andre metoder
 
 <details>
 <summary>Consumed mAh</summary>

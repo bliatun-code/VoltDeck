@@ -7,9 +7,9 @@
 - Full-screen dashboard with radio-theme, black or custom background.
 - Active model name and optional reuse of the selected model image.
 - Pack voltage, current, consumed or remaining mAh, and remaining percent.
-- Battery colors: green above 40%, yellow at 40% or lower, orange at 35%
-  or lower, and red at 30% or lower.
-- Low-battery alert at 30% or lower with a selectable WAV and repeat interval.
+- Smart Fuel with adjustable warnings at connection and a separate 30% reserve.
+- Sensor discovery suggestions, remapping and recovery of matching source selections.
+- Current and elapsed flight time at minimum pack voltage.
 - Receiver signal and voltage readings, transmitter battery and a timer.
 - Configurable lower deck: a custom source, RPM, electrical input power,
   average cell voltage, or supported combinations.
@@ -23,60 +23,52 @@ See the [illustrated configuration guide](Configuration.md) or the
 
 ## Installation
 
-Download [VoltDeck-2026.11-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.11-v3/VoltDeck-2026.11-v3.zip) from the
-[release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.11-v3). Use the named widget package,
-not the automatically generated repository source archive. The same ZIP supports
-Suite and manual installation.
+Back up the ETHOS models and **all** of `/scripts/` first. Download [VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) from the [release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v1).
 
-- **FrSky Suite:** Connect the radio, open **Lua library**, choose **Install Lua scripts**, select the ZIP and click **Install scripts**. Suite installs the files into `/scripts/VoltDeck/`.
-- **Manual:** Extract the ZIP, create `/scripts/VoltDeck/` on the radio's script drive and copy all six extracted files into it. `main.lua` only loads `deck.lua`; both files are required:
-
-```text
-scripts/
-  VoltDeck/
-    main.lua
-    deck.lua
-    ethos_lua_manifest.json
-    INSTALL.txt
-    LICENSE
-    NOTICE.md
-```
+- In **FrSky Suite → Lua library → Install Lua Scripts**, select the complete ZIP and click **Install scripts**.
+- For manual installation, extract all six files into `/scripts/VoltDeck/`. Keep both Lua files together.
 
 Restart ETHOS after installation.
 On first installation, create a full-screen widget area and select **VoltDeck**. Select your model's
-telemetry sources and enter its battery capacity in the widget configuration.
+telemetry sources, battery type, capacity and cell count in the widget configuration.
 Open **Configure widget** from the widget menu and check the version at the top.
-Suite displays this release as **26.11.3**.
+Suite displays this release as **26.12.1**.
 If Suite's installed entry has not refreshed, leave and reopen **Lua library**.
 
 If the widget still shows an older version after restarting, reconnect the radio,
 remove only `/scripts/VoltDeck/main.luac` and restart ETHOS again.
 
-Before updating, back up the ETHOS model, all `/scripts/vc3*.cfg` files and a complete filename list. Keep the configured widget and `.dat` flight counters. Read [VD8 backup and rollback](Configuration.md#vd8-backup-and-rollback) before installing v11.
-
 ## Display style and model picture
 
-Choose **Display style = Deck** for the upright batteries and familiar instruments. **Digital** offers another instrument view focused on battery, current, consumption and power, with **Instrument focus: Power** shown as information. Deck is the default for new models and settings from versions before Digital. Previously saved Deck/Digital choices are retained.
+Deck pairs a vertical battery indicator with pack voltage, current and capacity. Hide the picture to see the 30% reserve. Digital puts input power and current first. When live power is already shown, the lower power row can show the peak and scale.
 
 **Image source** is independent in both styles: **Selected model**, **Image file** or **Hidden**. Hidden gives the picture area to larger readings. In Deck, a selected model picture keeps the familiar composition. A failed image keeps its area and shows the error; missing telemetry also retains instrument positions.
 
 Changing style or image does not change calculation methods, telemetry sources, units, alerts, acceptance or flight logging. Inactive fields retain their saved values.
 
-**Full screen:** The widget area must fill the radio's complete LCD, including on radios with a lower resolution. A split area shows **Full screen required**; choose a full-screen area to restore the instruments. **Screen size unavailable** means the LCD dimensions could not be read; the app retries automatically. Selected sources and settings are retained.
+Choose a full-screen area if the widget shows **Full screen required**. The app retries automatically if it shows **Screen size unavailable**. Sources and settings are retained.
 
 ## Upgrading and rollback
 
-Before upgrading, make a complete backup of the SD card and ETHOS model storage, including every settings and flight-counter copy. Valid settings from versions before Digital open with **Deck** as the default. Previously saved Deck/Digital choices, source selections and counts are retained. Do not delete cfg/dat files to change display style.
+Keep the widget and saved settings on the model. Older models retain their battery method. Smart Fuel and blank battery fields use VD9. Custom start thresholds use VD10. November releases cannot read these formats. For rollback, restore the model and scripts from the same backup, including the exact original file pairs. See [backup and rollback](Configuration.md#backup-and-rollback).
 
-VoltDeck v11 reads VD5/VD6/VD7 settings and writes **VD8** during normal saving, even with the default floor. **v10 cannot read VD8.** Returning to v10 requires reinstalling its program and restoring the original ETHOS model and exact original 0/1/2-file cfg-pair state, including missing counterparts. Archive the current state first; remove only exact model-specific files proved absent before the upgrade. Follow [VD8 backup and rollback](Configuration.md#vd8-backup-and-rollback). **Display style = Deck** changes presentation and does not downgrade settings.
+## Sensor setup
+
+Discover sensors in ETHOS and open **Configure widget → Sensor setup**. Use **Suggest sensors** on a new model or **Remap sensors** to review and change existing links. A completely empty source list may offer **Source backup → Review... → Restore**. See [sensor setup](Configuration.md#sensor-setup) for details. Use individual source fields on 1.6.8.
 
 ## Remaining battery
 
-Use consumed mAh and enter the actual battery capacity:
+### Smart Fuel
 
-```text
-remaining percent = 100 * (capacity - consumed mAh) / capacity
-```
+New setups start with Smart Fuel. Use a LiPo or LiHV and select voltage, current and consumed mAh from the same pack. Choose **Arm switch** under Flight log for manual acceptance. Disarm, stop the motor and keep current low for the ten-second voltage check. Choose **mAh display → Remaining** to see the estimated charge left.
+
+A zero start or a difference over 20 percentage points without a counter drop uses the lower estimate and the 70/50% start warnings. A yellow start can be accepted while disarmed. Red cannot. With consumption already recorded, differences above 10 through 20 points require **SMART REVIEW**. At 10 points or less, the check completes automatically.
+
+With valid voltage, the estimate can resume after loss of current or mAh if the counter holds or advances. A falling counter can still trigger **SMART BLOCKED**. Open **Accept battery...** for guidance. See [Smart Fuel](Configuration.md#smart-fuel) for start conditions, reconnecting the pack and enabling the separate reserve alert.
+
+### Consumed mAh
+
+`remaining percent = 100 × (capacity - consumed mAh) / capacity`
 
 The displayed result is limited to 0 through 100 percent. With **Consumed mAh**,
 VoltDeck first checks the counter against a stable, low-current voltage reference.
@@ -86,7 +78,7 @@ at 0.15 C (`3 × capacity / 20000 A`), with **Battery → Idle current floor** (
 selectable from 0.30 to 1.50 A in 0.10 A steps and an overall 1.50 A cap.
 The effective limit is `min(1.50, max(selected floor, 3 × capacity / 20000))` A.
 With the default 0.30 A floor, 450 mAh allows 0.30 A, 2500 mAh allows 0.375 A
-and 4000 mAh allows 0.60 A. The field is active only with Consumed mAh.
+and 4000 mAh allows 0.60 A. The floor also applies to Smart Fuel.
 A changed floor requires a fresh ten-second check while retaining consumption,
 reset protection, timers, sessions and counts. ARM does not gate this check, and there is no separate
 waiting period after an interrupted window.
@@ -212,5 +204,6 @@ default. See [FrSky telemetry documentation](https://ethos-doc.frsky-rc.com/mode
 Editing a custom limit selects Custom. Native alarms are untouched.
 
 The airborne gate is optional when set to **---**. **Always On** keeps this
-gate open. A valid arm condition is still required, together with the configured
+gate open for logging but prevents Smart Fuel from checking the pack. Leave
+the field unassigned when unused. A valid arm condition is still required, together with the configured
 voltage, throttle and qualification-time conditions.

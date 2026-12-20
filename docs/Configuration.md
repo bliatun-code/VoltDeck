@@ -4,50 +4,23 @@
 
 [Home](../README.md) | [Installation](../README.md#install-voltdeck) | [Norsk](Konfigurasjon-norsk.md)
 
-**Before installation:** back up the ETHOS model and `/scripts/vc3*.cfg` pairs. Read
-[VD8 backup and rollback](#vd8-backup-and-rollback); v10 cannot read settings saved as VD8.
+Use the [VoltDeck-2026.12-v1.zip release package](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip). Back up first, then open **FrSky Suite → Lua library → Install Lua Scripts** and select the ZIP. Restart ETHOS. Check **2026.12-v1** in **Configure widget**. Suite shows **26.12.1**.
 
-In **FrSky Suite > Lua library > Install Lua scripts**, select **VoltDeck-2026.11-v3.zip** from the [release package](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.11-v3/VoltDeck-2026.11-v3.zip) and
-click **Install scripts**. The same ZIP supports manual installation into `/scripts/VoltDeck/`.
-Follow the [installation steps](../README.md#install-voltdeck), restart ETHOS and check
-the version at the top of **Configure widget**. Suite displays this release as **26.11.3**.
-Keep the configured widget and existing cfg/dat files when updating.
+## Backup and rollback
 
-**Full screen:** The widget area must fill the radio's complete LCD, including on radios with a lower resolution. A split area shows **Full screen required**; choose a full-screen area to restore the instruments. **Screen size unavailable** means the LCD dimensions could not be read; the app retries automatically. Selected sources and settings are retained.
+Before upgrading, save the ETHOS models and the **entire** `/scripts/` folder, including the loose `.cfg` and `.dat` files. Keep a list of the original filenames. Leave the configured widget in place. Existing battery methods, sources and flight counts are retained.
 
-See [upgrading and rollback](Configuration.md#vd8-backup-and-rollback) before returning to an older release.
-
-## VD8 backup and rollback
-
-2026.11-v3 keeps the VD8 format introduced in v11. The rollback steps below still apply when returning to v10.
-
-Before installing or starting v11, back up the **ETHOS model** and copy all existing
-**`/scripts/vc3*.cfg` files** to the computer. Retain a complete before-install file list as well
-as the file bytes. For each exact model-specific prefix, record whether its a/b pair originally
-has **0, 1 or 2 files**, including which counterpart is absent. An incomplete copy of the folder
-does not establish that a file was absent. Keep the configured widget and existing `.dat` flight counters.
-If the model has no identifiable prefix before the upgrade, keep the complete list. Identify
-its created/changed filenames after using only this model, then compare that prefix against the
-original complete list to establish the original 0/1/2 state before rollback.
-
-VoltDeck v11 reads old **VD5, VD6 and VD7** settings and preserves their selections.
-A normal settings save writes **VD8**, including the new floor; this also happens when the floor
-remains at its default. **Stable v10 cannot read a saved VD8 record.** Installing v10 alone does
-not restore the previous format. Before rollback, archive the current upgraded model and cfg files
-separately. Install the original v10 package and restore the original model and the **exact original
-file state** for its cfg pair before starting v10:
-
-| Original cfg files for the model | Restore this state |
+| Stored settings | Format |
 | --- | --- |
-| 2 files | Restore both original a/b files, using their exact filenames and backed-up bytes. |
-| 1 file | Restore the original file. If the missing counterpart was created by v11, archive it and remove only that exact counterpart filename. |
-| 0 files | After archiving them, remove only the exact a/b filenames created by v11 for this model and proved absent from the complete before-install list. |
+| Complete setup with a previous method and standard start thresholds | VD8 |
+| Smart Fuel or an incomplete battery setup with standard thresholds | VD9 |
+| Custom Smart warning or Smart critical | VD10 |
 
-Use the exact model prefix; keep other models' files. Record the v11-created filenames
-before removing them. Compare the original list and bytes with the restored directory. Copying one
-old file back while a newer VD8 counterpart remains can still block v10. Deleting the newest file
-alone is not a rollback procedure. Do not rename VD8 to VD7 or edit checksums.
-Native source selections retain their existing storage format; flight-counter `.dat` files are unchanged.
+VoltDeck reads VD5 through VD8. November releases cannot read VD9 or VD10. The older 2026.10-v10 release also cannot read VD8. The native VD4 source fields keep their order. Model settings use `vc3*.cfg`, source copies use `vs*.cfg` and flight counts use `.dat`.
+
+To roll back, archive the current state separately. Reinstall the earlier app and restore the model and its scripts from the same backup before starting it. Match the exact original files for each model, including whether each a/b pair had zero, one or two files. An extra newer file can block the older reader. Preserve other models’ files and keep the original checksums.
+
+## First use
 
 On first installation, select **VoltDeck** in a full-screen widget area.
 Open **Configure widget** from the widget menu and follow the groups below in their radio-menu order.
@@ -65,7 +38,7 @@ The setup pictures show the simulator's menu fields. Select the sensors fitted
 to your own model; the tables explain what each source must measure.
 The dashboard and flight-log examples use illustrative readings.
 
-Earlier menu and Appearance pictures below remain field references. The new Sensor setup pictures show the current configuration order.
+Some pictures show earlier menus. Use the tables for the current fields. Choose a full-screen area if **Full screen required** appears. The widget retries automatically if it shows **Screen size unavailable**.
 
 <table>
 <tr>
@@ -80,22 +53,28 @@ Earlier menu and Appearance pictures below remain field references. The new Sens
 
 ## Sensor setup
 
-Discover the model's sensors in **ETHOS → Telemetry** first. Open **Configure widget → Sensor setup**.
+Run sensor discovery in **ETHOS → Telemetry** first. If you need a calculated mAh source, create **Consumption** from the pack current there. Use the individual source fields on ETHOS 1.6.8, where Sensor setup is unavailable.
 
-1. Press **Suggest sensors**. Matches use the measurement type, unit and sensor name.
-2. Review the list. Choose a sensor where alternatives are offered; leave unused fields empty.
-3. Press **Apply...**, check the confirmation and choose **Use suggestions**. **Cancel** saves nothing.
+On ETHOS 26.2.1, **Configure widget → Sensor setup** checks active inputs as you open the form. It flags missing, offline, stale or wrong-unit sources. Reopen the form for an updated check. Readings older than three seconds can be flagged as stale.
 
-Available selections are kept, including sensors that are temporarily offline. A missing source is replaced only when you choose a replacement. **Clear** discards the suggestions. You can still use the ordinary source fields.
+![Sensor setup with Remap sensors](images/sensor-remap.png)
 
-Sensor setup does not create calculated sensors. If consumed mAh is missing, create a consumption sensor from current in ETHOS, then run **Suggest sensors** again. Confirm the battery settings and telemetry before flying.
+- For a new model, use **Suggest sensors**. Check names and units, select alternatives where needed and choose **Apply... → Use suggestions**. A temporarily offline selection stays linked.
+- After rediscovery, choose **Remap sensors**. Review every row, even with zero suggestions. Choose **Keep**, **Remove link** or a replacement. To move a sensor, remove its old link and assign the new one in the same operation. Two links can also trade places.
+- Select **Apply...** and check the counts. **Cancel** leaves the saved links untouched. **Clear** discards the draft. **Apply changes** confirms the remap. Look for **Sensor links updated.** The battery method stays the same.
+
+Verify switches, throttle, timers and other manual sources separately. Changing a pack input or the Smart Fuel RPM source starts a fresh battery check.
+
+### Recovering sensor links
+
+With one VoltDeck widget on the model, the app saves alternating source copies under `/scripts/`. If the entire source block is empty, **Source backup → Review... → Restore** can recover matching sources. Check every restored field. Unmatched or individually cleared fields stay empty. No battery approvals or flight history are restored. If **Source backup not updated** appears, check storage before changing models.
 
 <table>
 <tr><td><img src="images/sensor-setup-menu.png" alt="VoltDeck configuration and version"><br><b>Open Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Sensor suggestions"><br><b>Find suitable sensors</b></td></tr>
 <tr><td><img src="images/sensor-setup-choices.png" alt="Choice between matching radio-link sensors"><br><b>Choose between alternatives</b></td><td><img src="images/sensor-setup-confirm.png" alt="Confirmation before saving"><br><b>Confirm before saving</b></td></tr>
 </table>
 
-These menu captures show VoltDeck 2026.11-v2 in the ETHOS 26.2.0 RC2 X20RS simulator with example sensors. Names and match counts depend on your model.
+The image of **Remap sensors** and the Smart Fuel example show VoltDeck 2026.12-v1 in the X20RS-EU simulator on ETHOS 26.2.1. The four older suggestion examples above show VoltDeck 2026.11-v2 in the ETHOS 26.2.0 RC2 X20RS simulator with example sensors. Names and match counts depend on your model.
 
 ## 1. Appearance
 
@@ -116,7 +95,7 @@ These menu captures show VoltDeck 2026.11-v2 in the ETHOS 26.2.0 RC2 X20RS simul
 | Image source | **Selected model** reuses the model picture; **Image file** selects a separate picture; **Hidden** removes it. |
 | Image file | Active with **Image file**. Choose an image from `/bitmaps/models`. |
 
-Choose **Display style = Deck** for the upright batteries and familiar instruments. **Digital** offers another instrument view focused on battery, current, consumption and power, with **Instrument focus: Power** shown as information. Deck is the default for new models and settings from versions before Digital. Previously saved Deck/Digital choices are retained.
+**Deck** is the default. It shows a vertical battery gauge, charge percentage and check status. **Hidden** adds the 30% reserve mark. **Digital** puts power and current first. When live watts are already shown, the lower power row can show peak power and scale. Saved styles are retained.
 
 **Image source** is independent in both styles: **Selected model**, **Image file** or **Hidden**. Hidden gives the picture area to larger readings. In Deck, a selected model picture keeps the familiar composition. A failed image keeps its area and shows the error; missing telemetry also retains instrument positions.
 
@@ -141,35 +120,56 @@ see [NOTICE](../NOTICE.md) for its terms.
 
 ![Battery settings](images/voltdeck-setup-battery.png)
 
-The older reference picture does not show **Idle current floor**. With **Advanced settings** on, it appears immediately after **Remaining from**. Use the current table below.
+On first use, choose **Battery type**, **Capacity** and **Cells**. These fields start blank. Until all three are set, VoltDeck shows **SET UP BATTERY** instead of charge. Existing models keep their battery settings. The older menu picture above shows only some fields.
 
 | Field | What to select |
-|---|---|
-| Remaining from | **Consumed mAh** uses capacity minus consumption after the pack check below. **% sensor** uses a remaining-charge percentage. **Voltage estimate** estimates charge from pack voltage, battery type and cell count. |
-| Idle current floor (Advanced settings) | Defaults to **0.30 A**; increase to **1.50 A** in **0.10 A** steps. Active only with **Consumed mAh**. The effective limit is the larger of this setting and the capacity allowance, capped at 1.50 A. A value change starts a fresh check and keeps consumption, timers and flight counts. |
-| Battery type | Lipo, LiHV, Li-ion or LiFe, matching the pack. Used by the voltage estimate, cell-meter scale, consumption check, full-pack KV scale and battery label. |
-| Capacity | Actual pack capacity in mAh. Also used by **mAh display / Remaining**, even when the main battery percentage comes from another method. |
-| Cells | Number of series cells. Used by the battery label, average cell voltage, consumption check, voltage estimate and full-pack KV scale. |
-| mAh display | **Consumed** shows the selected consumption reading. **Remaining** shows capacity minus trusted consumption. This separate mAh value still needs **Consumed mAh** telemetry with either of the other percentage methods. |
+| --- | --- |
+| Remaining from | **Smart Fuel** is the default. **Consumed mAh** subtracts checked consumption from capacity. **% sensor** follows a remaining-charge source. **Voltage estimate** follows live pack voltage and varies with load. |
+| Idle current floor (Advanced settings) | Applies to Smart Fuel and Consumed mAh. Default 0.30 A, adjustable to 1.50 A in steps of 0.10 A. Changing it restarts the check. |
+| Battery type | Match the pack. Smart Fuel supports **Lipo** and **LiHV**. Choose another method for Li-ion or LiFe. |
+| Capacity | Nominal pack capacity in mAh. |
+| Cells | Series cell count, 1S to 16S. |
+| mAh display | **Consumed** shows the sensor reading. **Remaining** shows the Smart Fuel estimate or, for other methods, capacity minus trusted consumption. |
+| Smart warning / Smart critical (Advanced settings) | Start thresholds, normally 70% and 50%. Warning allows 2–100%, critical 1–99%. Adjusting one can move the other to keep critical lower. |
 
-For a checked 2500 mAh pack with 650 mAh consumed, the capacity calculation gives
-1850 mAh remaining and 74%. Configure the consumption sensor's reset for each
-new or recharged pack; VoltDeck does not reset that sensor.
+### Smart Fuel
 
-**Voltage estimate** is approximate and changes with load and voltage sag.
-**% sensor** needs a source that actually supplies remaining charge from 0 to
-100%; selecting a voltage source does not convert it to a percentage.
+Select **Pack voltage**, **Current** and **Consumed mAh** from the same pack using telemetry sensors with the correct units. Under **Flight log**, choose the actual **Arm switch** for manual acceptance, even when logging is off.
 
-An unexpected consumption-counter decrease makes calculated remaining capacity
-unknown. After checking the actual charge and mAh reading, use
-**Accept battery...** as described under [Widget actions](#widget-actions).
-Brief telemetry loss or motor disarming does not accept a reset automatically.
+1. Disarm and stop the motor. If configured, **Airborne gate** must be off, throttle at most 5% and measured RPM zero. Check any unavailable input named on screen.
+2. Wait for **CHECKING PACK** to complete ten seconds of low current and stable voltage. Whole-pack variation may be at most 0.20 V. The [idle current limit](#check-before-showing-remaining-charge) is the same as for Consumed mAh. **HIGH CURRENT** or **VOLT UNSTABLE** restarts the check.
+3. Smart Fuel compares the counter estimate with the voltage estimates at both ends of this window. The larger difference determines the action. VoltDeck takes the lower of two values for the starting charge. One comes from the lowest measured voltage. The other is capacity minus recorded consumption.
 
-With **% sensor** or **Voltage estimate**, this reset guard still protects the
-optional **mAh display / Remaining**. Acceptance requires a valid physical ARM
-source OFF, valid consumed mAh and live pack voltage when a voltage source is
-selected. It affects remaining mAh only; the main percentage keeps following
-the selected method.
+| Start reading | Action after the check |
+| --- | --- |
+| First measured consumption is 0 mAh | Show the estimate and apply the start warnings below. A missing reading is unknown. |
+| Consumption already recorded, difference up to 10 percentage points | Show the estimate automatically. |
+| Above 10 through 20 points | **SMART REVIEW**. Check pack, sources and mAh, then choose **Accept battery...** to review and confirm. |
+| Above 20 points, without a counter drop | Automatically use the lower estimate and apply the same start warnings as for zero mAh. Check that the three sensors belong to this pack. |
+
+For example, a 3300 mAh LiPo at 3.863 V per cell gives a voltage estimate of 60%. If the meter already shows 100 mAh, Smart Fuel starts at 1980 mAh. At 200 mAh on the meter, 1880 mAh remain. The first 100 mAh are counted only once. The estimate depends on temperature, load and rest time.
+
+![Smart Fuel at 60% with a yellow start warning](images/smart-fuel-start.png)
+
+| Default starting level | Main indicator and start sound |
+| --- | --- |
+| 70% or higher | Green and quiet. |
+| 50–69% | Yellow **ACCEPT PACK** and one beep about every five seconds. Check the pack, then use **Accept battery... → Confirm** while disarmed and idle. The indicator turns green and the start beeps stop. The estimate is unchanged. |
+| Below 50% | Red **LOW START** with a repeating double beep. Acceptance is disabled. |
+
+These warnings apply at the starts identified above. Discharging through a start threshold does not trigger them. A yellow pack that has fallen below critical can no longer be accepted. The separate 30% reserve indication takes priority. To hear the reserve alert on a Smart Fuel estimate, enable both **Battery alert** and **Alert on estimate**.
+
+### If telemetry drops out
+
+- Missing voltage, current or mAh temporarily hides the estimate. **NO CURRENT** and **NO mAh** identify missing measurements. With continuous pack voltage and a counter that holds or advances, an established estimate resumes even after a long current or mAh outage. A brief loss of all signals also preserves the reference.
+- After **Pack loss delay** without valid pack voltage above 1 V (default 10 s), Smart Fuel checks the pack again. The delay starts at **NO VOLTAGE**. A counter still showing its old value may return to zero once within three seconds of complete idle readings. Restarting, changing battery method or sources, or pausing widget updates for the full delay also requires a fresh check. A brief battery swap may go undetected.
+- If the counter goes backwards without a qualifying disconnect, inspect **COUNTER RESET** via **Accept battery...**. Above 20 points of disagreement, **SMART BLOCKED** prevents acceptance. Check the mAh source on the ground. Disconnect the pack, wait through the full delay from **NO VOLTAGE**, then reconnect and allow another idle check.
+
+### Other battery methods
+
+With **Consumed mAh**, a checked 2500 mAh pack with 650 mAh consumed has 1850 mAh remaining, or 74%. Reset the sensor for a new or recharged pack. VoltDeck never resets it.
+
+With **% sensor** or **Voltage estimate**, the optional **mAh display → Remaining** still requires a consumption sensor. If the counter falls, use **Accept battery...** after checking the battery. Acceptance requires a valid ARM source set to OFF, a valid mAh reading and live voltage if a pack voltage source is selected. The main percentage continues to follow the chosen method.
 
 If your ESC starts at **0 mAh** each time the model is powered on, that reading
 does not include earlier flights on the same pack. For multiple flights without
@@ -283,7 +283,7 @@ A passed check does not guarantee a particular reserve at landing.
 | Field | What it does |
 |---|---|
 | Battery alert | Enables the widget's low-battery sound at **30% or below**. |
-| Alert on estimate (Advanced settings) | Active when the alert is enabled and **Remaining from = Voltage estimate**. Allows the approximate voltage percentage to trigger audio. |
+| Alert on estimate (Advanced settings) | Enables the sound at 30% or below for Smart Fuel or Voltage estimate when Battery alert is on. Off by default. Smart Fuel start beeps are independent. |
 | Repeat (Advanced settings) | Minimum time between alerts, in seconds. Active when the alert is enabled. |
 | Audio folder (Advanced settings) | Folder for the sound picker, normally `/audio`. Active when the alert is enabled. Change the folder, then reopen configuration before picking a file. |
 | Alert WAV (Advanced settings) | Active when the alert is enabled. Select a PCM WAV: **32 kHz, mono, 16-bit**. A missing or invalid file uses a tone. |
@@ -329,6 +329,8 @@ RF units are rejected. The radio battery and timer may remain available while
 model telemetry is absent.
 
 ![Unavailable model telemetry](images/native-voltdeck-missing-telemetry.png)
+
+Smart Fuel requires telemetry sensors reporting V or mV, A or mA and mAh or Ah. Readings must be at most three seconds old.
 
 ## 4. RF signals
 
@@ -450,7 +452,7 @@ its limits.
 
 | Field | What it controls |
 |---|---|
-| RPM source | Actual mechanical speed in **rpm** (ETHOS may display **r/m**). Active for a measured-RPM lower deck or when logging is enabled. The flight log keeps measured RPM even if the dashboard shows an estimate. |
+| RPM source | Measured mechanical speed in rpm. Active for Smart Fuel, measured RPM display or logging. If selected, RPM must be zero during the Smart Fuel check. |
 | RPM value | **Measured RPM** or **KV x volts (est.)**. Active when the lower deck includes RPM. |
 | Motor KV | Motor rating in rpm/V. Used by a KV estimate, the **Full-pack KV** meter scale, and the flight log's KV-potential field. Logging keeps this field active even without an RPM lower deck. |
 | Estimate factor (Advanced settings) | 10–100%, active for a KV-estimated RPM display. Default 100% shows no-load potential; choose a lower factor only from measurements of your motor/propeller setup. |
@@ -472,9 +474,9 @@ from the flight log's uncorrected **KV potential**.
 | Field, in menu order | What it does |
 |---|---|
 | Enable log | Enables qualification and per-model flight counting. |
-| Arm switch | Actual motor-arm switch or logic condition. Required for logging. Does not gate the **Consumed mAh** pack check. With **% sensor** or **Voltage estimate**, the optional remaining-mAh counter-reset guard still requires a valid actual ARM OFF indication for acceptance, even when logging is Off. |
+| Arm switch | Actual arm switch or logic condition. Required for logging. Must be selected and off for manual acceptance with Smart Fuel, % sensor or Voltage estimate. If selected, must also be off for the Smart Fuel start check. Consumed mAh checks run independently of ARM. |
 | Throttle source | Actual throttle control/channel. Remains active for diagnostics when logging is Off. |
-| Airborne gate | Optional switch/logic condition that must be ON to accumulate qualifying time. **---** and **Always on** pass. Remains active for diagnostics. |
+| Airborne gate | Optional. ON allows flight time to accumulate. Leave it unassigned (**---**) if unused. **Always on** permits logging but prevents the Smart Fuel start check, which requires any selected gate to be OFF. |
 | Throttle low (raw) (Advanced settings) | Raw value at zero throttle, shown in **Flight diagnostics**. Default -1024. |
 | Throttle high (raw) (Advanced settings) | Raw value at full throttle. Default 1024; must exceed the low endpoint. Both endpoints remain active for diagnostics. |
 | Flight minimum (Advanced settings) | Minimum accumulated qualifying time; default 60 s. Active when logging is On. |
@@ -497,6 +499,8 @@ gate and both time requirements. The high-throttle seconds are cumulative.
 An armed bench run can qualify; an airborne condition helps filter it but does
 not prove that the aircraft is flying. Disable logging for bench work that
 should not count.
+
+**PACK LOW @** shows elapsed flight time and current at the lowest recorded pack voltage. Dashes indicate a missing current reading.
 
 ### One session per battery connection
 
@@ -562,7 +566,7 @@ flight logging continue throughout.
 |---|---|
 | Flight log / Dashboard | Switches between the dashboard and flight log. |
 | Reset live peaks | Clears the dashboard's RPM and Watts session peaks. It does not reset the flight count or the recorded flight's maxima. |
-| Accept battery... | Shows the status and any remaining blockers for [the pack check](#check-before-showing-remaining-charge) with **Consumed mAh**, or reviews a reset of the optional remaining-mAh counter with another method. Check actual charge and the sensor before confirming. It cannot bypass a difference above 20 points or **CHECK CELLS/TYPE** in the pack check. Acceptance does not restore missing consumption, reset the sensor, fill the battery or change the flight count. |
+| Accept battery... | Check status, accept a yellow [Smart Fuel](#smart-fuel) start, inspect a SMART REVIEW reading or check a counter reset. SMART BLOCKED gives reconnection guidance. [Consumed mAh](#check-before-showing-remaining-charge) has its own discrepancy limits. Acceptance leaves the sensor and flight count unchanged. |
 | Configure widget | Opens the setup groups above. |
 | Configure screens | Opens ETHOS's screen configuration. |
 
@@ -606,6 +610,8 @@ Choose **Only Custom**, a temperature source, label **ESC TEMP**, range
 This example uses **RPM / Retro LCD**, **RPM value = KV x volts (est.)**, **Motor KV = 500**, **Estimate factor = 90%**, **RPM scale = Manual** and **RPM max = 12000**. At 22.8 V it gives 500 × 22.8 × 0.90 = **10260 rpm**. The factor is illustrative, not a general propeller-load correction. This is estimated speed, not a measurement.
 
 ### Battery colors
+
+These colors apply to the ordinary charge indicator. [Smart Fuel](#smart-fuel) can apply its own start colors. The red 30% reserve still applies.
 
 | Remaining charge | Color |
 |---|---|

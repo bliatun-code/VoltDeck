@@ -1,9 +1,9 @@
 # VoltDeck
-A full-screen battery, telemetry and power dashboard for FrSky ETHOS 1.6.6 and 26.1.2.
+A full-screen battery and power dashboard for electric models on FrSky ETHOS. This guide covers ETHOS 26.2.1 and the manual source fields on 1.6.8.
 
-**VoltDeck 2026.11-v3: latest release.**
+**VoltDeck 2026.12-v1** · Suite 26.12.1
 
-[Download VoltDeck-2026.11-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.11-v3/VoltDeck-2026.11-v3.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.11-v3)
+[Download VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v1)
 
 <table>
 <tr>
@@ -16,7 +16,7 @@ A full-screen battery, telemetry and power dashboard for FrSky ETHOS 1.6.6 and 2
 </tr>
 </table>
 
-Genuine X20RS / ETHOS 26.1.2 simulator captures from VoltDeck 2026.10-v9, with controlled illustrative telemetry. Display layouts are unchanged in 2026.11-v2. No physical sensors were connected.
+The X20RS-EU simulator shows the four layouts on ETHOS 26.2.1 with illustrative telemetry.
 
 [Full display gallery and sensor setups](docs/Display-gallery.md) |
 [Norsk visningsgalleri](docs/Visningsgalleri-norsk.md) |
@@ -25,13 +25,23 @@ Genuine X20RS / ETHOS 26.1.2 simulator captures from VoltDeck 2026.10-v9, with c
 [Installation and usage](docs/VoltDeck.md) |
 [Lua source](scripts/VoltDeck/deck.lua)
 
-Ultimate AMR 60: 6S Lipo / 3300 mAh, measured RPM and ESC temperature. See the gallery for exact program choices, source roles and units.
+The example model is an Ultimate AMR 60 with a 6S 3300 mAh LiPo, measured RPM and ESC temperature.
+
+## Getting started with Smart Fuel
+
+New setups use **Smart Fuel**. Saved models keep their selected method. Open **Configure widget → Battery** and fill in **Battery type**, **Capacity** and **Cells**. These fields start blank.
+
+1. For a LiPo or LiHV pack, select **Pack voltage**, **Current** and **Consumed mAh** from that same battery. Set **mAh display → Remaining** to see the estimated charge left.
+2. Select **Arm switch** under **Flight log** so you can accept a yellow start. Disarm, keep the motor stopped and wait for **CHECKING PACK** to finish its ten-second check.
+3. With a zero counter or a large mismatch, the lower estimate sets the starting level. At 50–69% a single repeating beep asks you to check the pack. **Accept battery... → Confirm** silences it without changing the charge. Below 50%, the double beep cannot be silenced by acceptance.
+
+See [Smart Fuel](docs/Configuration.md#smart-fuel) for thresholds, counter checks and reconnection.
 
 ## Display style and model picture
 
-Choose **Display style = Deck** for the upright batteries and familiar instruments. **Digital** offers another instrument view focused on battery, current, consumption and power, with **Instrument focus: Power** shown as information. Deck is the default for new models and settings from versions before Digital. Previously saved Deck/Digital choices are retained.
+**Deck** pairs a vertical charge gauge with pack voltage, current and mAh. Hiding the picture also reveals the 30% reserve mark. **Digital** puts input power and current first. A repeated power row can show the peak and scale.
 
-**Image source** is independent in both styles: **Selected model**, **Image file** or **Hidden**. Hidden gives the picture area to larger readings. In Deck, a selected model picture keeps the familiar composition. A failed image keeps its area and shows the error; missing telemetry also retains instrument positions.
+Choose **Image source → Selected model**, **Image file** or **Hidden** independently of style. Hidden gives the picture area to the instruments. If an image fails to load, its area shows the error.
 
 Changing style or image does not change calculation methods, telemetry sources, units, alerts, acceptance or flight logging. Inactive fields retain their saved values.
 
@@ -59,12 +69,12 @@ Changing style or image does not change calculation methods, telemetry sources, 
 - Deck and Digital display styles, with an independent model-picture choice.
 - Active model name and optional reuse of its selected model picture.
 - Radio theme, black or user-selected background and accent colors.
-- Remaining battery from consumed mAh; optional percent source or voltage estimate.
-- Green / yellow / orange / red battery thresholds and configurable low-battery WAV.
+- Smart Fuel, checked consumption, sensor percentage or a live voltage estimate.
+- Adjustable Smart Fuel start warnings and a separate low-battery WAV alert.
 - Measured RPM, a labelled KV estimate, Watts, average cell voltage or custom telemetry.
 - Numeric and retro LCD Lower deck presentation; Deck with Hidden image can show RPM, Watts, cell voltage and Custom together.
 - Custom telemetry alongside a preset, with a choice of row 1, 2 or 3.
-- Optional per-model flight counter, session peaks and last-flight RF graphs.
+- Optional per-model flight counter, last-flight RF graphs and the time and current at minimum pack voltage.
 - Optional automatic flight-log opening after sustained pack-voltage loss.
 - Source-named RSSI/VFR readings, correct inactive units and per-slot visual profiles.
 - Uses native ETHOS fonts and your selected model picture.
@@ -73,25 +83,18 @@ Changing style or image does not change calculation methods, telemetry sources, 
 
 ## Sensor setup
 
-Discover the sensors in ETHOS, then open **Configure widget → Sensor setup → Suggest sensors**. Review the matches, choose between alternatives and use **Apply... → Use suggestions** to save. Existing available selections are kept. [Step-by-step guide](docs/Configuration.md#sensor-setup).
+Discover sensors in ETHOS first. In **Configure widget → Sensor setup**, use **Suggest sensors** to fill empty fields or **Remap sensors** to review and replace existing links. You can also [recover matching sources](docs/Configuration.md#sensor-setup) from a per-model backup when the entire source list is empty.
 
 ## Install VoltDeck
 
-Download [VoltDeck-2026.11-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.11-v3/VoltDeck-2026.11-v3.zip) from the release assets, not GitHub's automatically generated source archive. The same ZIP supports both methods:
+**Before upgrading**, back up your ETHOS models and the complete `/scripts/` folder. New settings can be unreadable in earlier versions. See [backup and rollback](docs/Configuration.md#backup-and-rollback).
 
-- **FrSky Suite:** Connect the radio, open **Lua library**, choose **Install Lua scripts**, select the ZIP and click **Install scripts**.
-- **Manual:** Extract the ZIP, create `/scripts/VoltDeck/` on the radio's script drive and copy all six extracted files into it. `main.lua` only loads `deck.lua`; both files are required.
+Download [VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) from the release assets. Use one of these installation methods.
 
-Restart ETHOS after installation.
-On first installation, select **VoltDeck** in a full-screen widget area and follow the
-[illustrated guide](docs/Configuration.md) for your model's sources and battery settings.
-Open **Configure widget** from the widget menu and check the version at the top.
-Suite displays this release as **26.11.3**.
-If Suite's installed entry has not refreshed, leave and reopen **Lua library**.
-If the widget still shows an older version after restarting, follow the
-[installation troubleshooting](docs/VoltDeck.md#installation).
+- In **FrSky Suite → Lua library → Install Lua Scripts**, select the unopened ZIP and click **Install scripts**.
+- For manual installation, extract all six files into `/scripts/VoltDeck/`. Both `main.lua` and `deck.lua` are required.
 
-Before updating, back up the ETHOS model, all `/scripts/vc3*.cfg` files and a complete filename list. Keep the configured widget and existing `.dat` flight counters. Normal saving writes **VD8**, which v10 cannot read. Returning to v10 requires the original model and exact original cfg-file state, including absent counterparts; read [VD8 backup and rollback](docs/Configuration.md#vd8-backup-and-rollback) before upgrading.
+Restart ETHOS. Select **VoltDeck** in a full-screen widget area on first use. Check **2026.12-v1** at the top of **Configure widget**. Suite shows **26.12.1**. If the installed version still looks old, reopen **Lua library** and see [installation troubleshooting](docs/VoltDeck.md#installation).
 
 ## Pack sessions and last flight
 
