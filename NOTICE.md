@@ -17,4 +17,4 @@ FrSky/ETHOS names and any visible vendor UI remain their owners' marks.
 
 ## Current native display gallery
 
-The main Deck and Digital views show VoltDeck 2026.12-v1 in the ETHOS 26.2.1 X20RS-EU simulator. The guide also includes earlier examples from ETHOS 26.1.2 and 26.2.0 RC2. Sensor values and histories are illustrative. See the [image notes](docs/images/README.md) for details.
+All screenshots show VoltDeck 2026.12-v1 in the ETHOS 26.2.1 X20RS-EU simulator. Sensor values and flight histories are illustrative. See the [image notes](docs/images/README.md) for details.

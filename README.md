@@ -16,7 +16,7 @@ A full-screen battery and power dashboard for electric models on FrSky ETHOS. Th
 </tr>
 </table>
 
-The X20RS-EU simulator shows the four layouts on ETHOS 26.2.1 with illustrative telemetry.
+All [screenshots](docs/images/README.md) show VoltDeck 2026.12-v1 on the X20RS-EU simulator running ETHOS 26.2.1. The telemetry values are examples.
 
 [Full display gallery and sensor setups](docs/Display-gallery.md) |
 [Norsk visningsgalleri](docs/Visningsgalleri-norsk.md) |
@@ -51,7 +51,7 @@ Changing style or image does not change calculation methods, telemetry sources, 
 
 <table>
 <tr>
-<td><img src="docs/images/native-voltdeck-lower-2-retro.png" alt="Retro LCD measured RPM"><br><b>Retro LCD RPM</b><br>Segmented scale and session peak.</td>
+<td><img src="docs/images/native-voltdeck-lower-2-retro.png" alt="Retro LCD measured RPM"><br><b>Retro LCD RPM</b><br>The bar shows 8300 rpm. The white line marks the peak of 9300 rpm.</td>
 <td><img src="docs/images/native-voltdeck-lower-6-retro.png" alt="Retro LCD RPM and Watts"><br><b>RPM + Watts</b><br>Measured speed beside calculated electrical input power.</td>
 </tr>
 <tr>
@@ -60,7 +60,7 @@ Changing style or image does not change calculation methods, telemetry sources, 
 </tr>
 <tr>
 <td><img src="docs/images/native-voltdeck-custom-position-3.png" alt="RPM Watts and Custom temperature"><br><b>Custom alongside RPM + Watts</b><br>Add a numeric sensor and choose its position.</td>
-<td><img src="docs/images/native-voltdeck-lower-4-numeric.png" alt="Average cell voltage"><br><b>Cell voltage</b><br>Scale and colours follow the selected battery type.</td>
+<td><img src="docs/images/native-voltdeck-lower-4-numeric.png" alt="Average cell voltage"><br><b>Cell voltage</b><br>The 6S pack reads 22.8 V, averaging 3.80 V per cell.</td>
 </tr>
 </table>
 
@@ -72,8 +72,8 @@ Changing style or image does not change calculation methods, telemetry sources, 
 - Smart Fuel, checked consumption, sensor percentage or a live voltage estimate.
 - Adjustable Smart Fuel start warnings and a separate low-battery WAV alert.
 - Measured RPM, a labelled KV estimate, Watts, average cell voltage or custom telemetry.
-- Numeric and retro LCD Lower deck presentation; Deck with Hidden image can show RPM, Watts, cell voltage and Custom together.
-- Custom telemetry alongside a preset, with a choice of row 1, 2 or 3.
+- Numeric values or Retro LCD meters. Deck with the picture hidden can show RPM, watts, cell voltage and Custom together.
+- Custom telemetry alongside a preset, with a choice of positions 1, 2 or 3.
 - Optional per-model flight counter, last-flight RF graphs and the time and current at minimum pack voltage.
 - Optional automatic flight-log opening after sustained pack-voltage loss.
 - Source-named RSSI/VFR readings, correct inactive units and per-slot visual profiles.

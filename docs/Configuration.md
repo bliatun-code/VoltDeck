@@ -16,7 +16,7 @@ Before upgrading, save the ETHOS models and the **entire** `/scripts/` folder, i
 | Smart Fuel or an incomplete battery setup with standard thresholds | VD9 |
 | Custom Smart warning or Smart critical | VD10 |
 
-VoltDeck reads VD5 through VD8. November releases cannot read VD9 or VD10. The older 2026.10-v10 release also cannot read VD8. The native VD4 source fields keep their order. Model settings use `vc3*.cfg`, source copies use `vs*.cfg` and flight counts use `.dat`.
+VoltDeck reads VD5 through VD10. November releases cannot read VD9 or VD10. The older 2026.10-v10 release also cannot read VD8. The native VD4 source fields keep their order. Model settings use `vc3*.cfg`, source copies use `vs*.cfg` and flight counts use `.dat`.
 
 To roll back, archive the current state separately. Reinstall the earlier app and restore the model and its scripts from the same backup before starting it. Match the exact original files for each model, including whether each a/b pair had zero, one or two files. An extra newer file can block the older reader. Preserve other models’ files and keep the original checksums.
 
@@ -34,11 +34,9 @@ Grey fields are inactive for the current method or display. Their saved values
 remain available when you change back. Source pickers use ETHOS's normal source
 list; check the source type and unit as well as its name.
 
-The setup pictures show the simulator's menu fields. Select the sensors fitted
-to your own model; the tables explain what each source must measure.
-The dashboard and flight-log examples use illustrative readings.
+The [screenshots](images/README.md) show VoltDeck 2026.12-v1 on the X20RS-EU simulator running ETHOS 26.2.1. The readings are examples. Use the tables to match each field to a sensor on your model.
 
-Some pictures show earlier menus. Use the tables for the current fields. Choose a full-screen area if **Full screen required** appears. The widget retries automatically if it shows **Screen size unavailable**.
+Choose a full-screen area if **Full screen required** appears. The widget retries automatically if it shows **Screen size unavailable**.
 
 <table>
 <tr>
@@ -65,16 +63,18 @@ On ETHOS 26.2.1, **Configure widget → Sensor setup** checks active inputs as y
 
 Verify switches, throttle, timers and other manual sources separately. Changing a pack input or the Smart Fuel RPM source starts a fresh battery check.
 
+### Choosing suggested sensors
+
+In this example VoltDeck suggests four sources and asks you to review five more fields. Choosing two RF sources brings the total to six. You can leave unused fields empty. Your model may have different sensor names and counts.
+
+<table>
+<tr><td><img src="images/sensor-setup-menu.png" alt="Sensor setup below Advanced settings"><br><b>Open Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Four sources suggested and five fields to review"><br><b>Review the ESC sensors</b></td></tr>
+<tr><td><img src="images/sensor-setup-choices.png" alt="RSSI and VFR choices for RF1 on 2.4 GHz and 900 MHz"><br><b>Choose the RF sources</b></td><td><img src="images/sensor-setup-confirm.png" alt="Dialog asking whether to save six selected sources"><br><b>Confirm the six selections</b></td></tr>
+</table>
+
 ### Recovering sensor links
 
 With one VoltDeck widget on the model, the app saves alternating source copies under `/scripts/`. If the entire source block is empty, **Source backup → Review... → Restore** can recover matching sources. Check every restored field. Unmatched or individually cleared fields stay empty. No battery approvals or flight history are restored. If **Source backup not updated** appears, check storage before changing models.
-
-<table>
-<tr><td><img src="images/sensor-setup-menu.png" alt="VoltDeck configuration and version"><br><b>Open Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Sensor suggestions"><br><b>Find suitable sensors</b></td></tr>
-<tr><td><img src="images/sensor-setup-choices.png" alt="Choice between matching radio-link sensors"><br><b>Choose between alternatives</b></td><td><img src="images/sensor-setup-confirm.png" alt="Confirmation before saving"><br><b>Confirm before saving</b></td></tr>
-</table>
-
-The image of **Remap sensors** and the Smart Fuel example show VoltDeck 2026.12-v1 in the X20RS-EU simulator on ETHOS 26.2.1. The four older suggestion examples above show VoltDeck 2026.11-v2 in the ETHOS 26.2.0 RC2 X20RS simulator with example sensors. Names and match counts depend on your model.
 
 ## 1. Appearance
 
@@ -120,7 +120,7 @@ see [NOTICE](../NOTICE.md) for its terms.
 
 ![Battery settings](images/voltdeck-setup-battery.png)
 
-On first use, choose **Battery type**, **Capacity** and **Cells**. These fields start blank. Until all three are set, VoltDeck shows **SET UP BATTERY** instead of charge. Existing models keep their battery settings. The older menu picture above shows only some fields.
+On first use, choose **Battery type**, **Capacity** and **Cells**. These fields start blank. Until all three are set, VoltDeck shows **SET UP BATTERY** instead of charge. Existing models keep their battery settings.
 
 | Field | What to select |
 | --- | --- |
@@ -133,6 +133,10 @@ On first use, choose **Battery type**, **Capacity** and **Cells**. These fields 
 | Smart warning / Smart critical (Advanced settings) | Start thresholds, normally 70% and 50%. Warning allows 2–100%, critical 1–99%. Adjusting one can move the other to keep critical lower. |
 
 ### Smart Fuel
+
+| Battery method | Start thresholds in Advanced settings |
+| --- | --- |
+| ![Battery method](images/voltdeck-setup-battery-method.png) | ![Start thresholds in Advanced settings](images/voltdeck-setup-smart-limits.png) |
 
 Select **Pack voltage**, **Current** and **Consumed mAh** from the same pack using telemetry sensors with the correct units. Under **Flight log**, choose the actual **Arm switch** for manual acceptance, even when logging is off.
 
@@ -212,7 +216,7 @@ rounded percentages can therefore give a result 0.1 point lower.
 | Difference | Result |
 |---|---|
 | 10 percentage points or less | Automatically accepted; the calculated percentage and battery segments appear. |
-| More than 10, up to and including 20 points | **CHECK PACK/COUNTER** remains red and remaining charge stays unknown. Check the pack and sensor, then use **Accept battery...** to review both percentages and the difference before confirming. |
+| More than 10, up to and including 20 points | **CHECK PACK/COUNTER** appears in orange on Deck and red on Digital. Remaining charge stays unknown. Check the pack and sensor, then use **Accept battery...** to review both percentages and the difference before confirming. |
 | More than 20 points | Remaining charge stays unknown. Correct the charge, battery settings or consumption reading; the menu cannot bypass this limit. |
 
 **Accept battery...** shows what is holding up the check, including
@@ -265,14 +269,14 @@ A passed check does not guarantee a particular reserve at landing.
 <table>
 <tr>
 <td><img src="images/battery-checking.png" alt="Battery qualification in progress"><br><b>Checking pack</b><br>Remaining charge stays unknown during the stable low-load check.</td>
-<td><img src="images/battery-manual-confirm.png" alt="Confirmation with a 14 percentage-point difference"><br><b>Manual confirmation</b><br>Read both estimates and the difference before accepting the counter.</td>
+<td><img src="images/battery-manual-confirm.png" alt="Confirmation with a 14 percentage-point difference"><br><b>Manual confirmation</b><br>The counter shows 64% and the voltage reference gives 50%. Check the pack before confirming the 14-point difference.</td>
 </tr>
 <tr>
-<td><img src="images/battery-counter-check.png" alt="Consumption-counter warning"><br><b>Check pack/counter</b><br>6S Lipo at 22.9 V, 303 mAh and 0 A: remaining charge is unknown.</td>
-<td><img src="images/battery-blocked-dialog.png" alt="Difference above 20 percentage points with only a Close button"><br><b>Above 20 percentage points</b><br>This dialog explains the mismatch; it cannot approve it.</td>
+<td><img src="images/battery-counter-check.png" alt="Consumption-counter warning"><br><b>Check pack/counter</b><br>Charge stays unknown for this 6S LiPo at 22.9 V, 303 mAh and 0 A.</td>
+<td><img src="images/battery-blocked-dialog.png" alt="Difference above 20 percentage points with only a Close button"><br><b>Above 20 percentage points</b><br>The difference is 38.4 percentage points. Only Close is available.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="images/battery-cells-check.png" width="400" alt="Cell-count or battery-type warning"><br><b>Check cells/type</b><br>25.2 V with 5S selected: correct the battery setup.</td>
+<td colspan="2"><img src="images/battery-cells-check.png" width="400" alt="Cell-count or battery-type warning"><br><b>Check cells/type</b><br>With 5S selected, 25.2 V would mean 5.04 V per cell. Check the cell count and chemistry.</td>
 </tr>
 </table>
 
@@ -295,6 +299,8 @@ These settings do not change ETHOS's own telemetry alarms.
 ## 3. Telemetry
 
 ![Telemetry sources](images/voltdeck-setup-telemetry.png)
+
+In the simulator, **SFPack**, **SFCurr** and **SFUsed** belong to the same pack. Select the corresponding voltage, current and consumption sources for your model.
 
 ![Remaining telemetry sources](images/voltdeck-setup-telemetry-more.png)
 
@@ -375,15 +381,15 @@ These are visual thresholds. They do not configure the radio's alarms;
 
 | Field | What it controls |
 |---|---|
-| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** or **Hidden**. A selected Custom source adds a row to the chosen display. |
-| Meter style | **Numeric** for values, or **Retro LCD** for values with segmented meters. Inactive with **Hidden**. |
-| Custom source | Any suitable numeric source, available whenever Show is not **Hidden**. Its unit comes from the source. Choose **---** to remove the additional row. |
-| Custom position | Position **1**, **2** or **3** from top to bottom. Active when a Custom source accompanies another display. With fewer rows, a position beyond the last row places Custom last. |
+| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** or **Hidden**. A selected Custom source appears alongside your chosen readings. |
+| Meter style | **Numeric** shows the readings. **Retro LCD** adds horizontal bars on Deck and segmented meters on Digital. The setting is inactive when **Show** is **Hidden**. |
+| Custom source | Any suitable numeric source, available whenever Show is not **Hidden**. Its unit comes from the source. Choose **---** to remove the extra reading. |
+| Custom position | Choose **1**, **2** or **3**, counting from the left on Deck and from the top on Digital. Positions beyond the last field place Custom last. |
 | Custom label | Active when Custom is included. Leave blank to use the source name. |
 | Custom min (Advanced settings) | Lower end of the custom meter; active when Custom is included with **Retro LCD**. |
 | Custom max (Advanced settings) | Upper end of the custom meter; active when Custom is included with **Retro LCD**. Must exceed the minimum. |
 | Decimals (-1 auto) (Advanced settings) | Active when Custom is included. **-1** uses the source's decimals; 0–3 selects a fixed number. |
-| Red zone (Advanced settings) | Start of the red part, as a percentage of the meter range, for **RPM**, **Watts** and **Custom** with **Retro LCD**. Cell volts and Voltage estimate use battery thresholds instead. |
+| Red zone (Advanced settings) | Sets the percentage of the scale where Digital turns **Retro LCD** segments red for RPM, Watts and Custom. Cell volts and Voltage estimate use battery thresholds. |
 | Watt max (Advanced settings) | Upper limit in W, active when **Watts** is included in a **Retro LCD** display. |
 
 Watts is calculated from **Pack voltage × Current**, so no separate power sensor
@@ -393,13 +399,9 @@ estimate can be shown alongside a main battery percentage based on consumption.
 
 ### Example: RPM, power and ESC temperature
 
-Set **Show = RPM + Watts**, select your ESC temperature sensor as **Custom
-source**, and set **Custom position = 3**. The rows become RPM, Watts and ESC
-temperature. The temperature source should report °C; its meter limits can, for
-example, be 0–100 °C. These limits only set the display scale, not a temperature
-alarm. **Only Custom** shows that source alone.
+Set **Show = RPM + Watts** and choose your ESC temperature sensor as **Custom source**. The example uses **Custom position = 3** and a range of 0–150 °C. The limits set the meter scale only. Choose **Only Custom** to display that source alone.
 
-| Custom position | Row 1 | Row 2 | Row 3 |
+| Custom position | First | Second | Third |
 |---|---|---|---|
 | 1 | Custom | RPM | Watts |
 | 2 | RPM | Custom | Watts |
@@ -407,17 +409,13 @@ alarm. **Only Custom** shows that source alone.
 
 With **Deck + Image source = Hidden**, the selected values share the lower instrument strip. **RPM + W + cell** together with Custom shows all four values. **Custom position** 1–3 remains the placement choice, and Custom gains no new MAX reading.
 
-Deck with a picture and Digital retain at most three rows: with **RPM + W + cell**, Custom replaces the cell row. Clearing Custom restores it. **Lower deck > Show = Hidden** hides the lower instrument strip and gives the main readings more space.
-A selected source keeps its row during a telemetry gap and shows an unknown
-value until readings return.
+Deck with a picture and Digital have up to three fields. With **RPM + W + cell**, Custom replaces the cell field. Clear Custom to restore it. **Lower deck → Show → Hidden** hides the entire strip. A selected field shows dashes during a telemetry gap.
 
 ![RPM, Watts and Custom temperature](images/native-voltdeck-custom-position-3.png)
 
 ### Cell-voltage scale and colours
 
-**Cell volts** uses a fixed scale for the selected battery type, rather than
-starting at zero. Both its value and filled meter segments follow cell voltage.
-Values at or below the low boundary, or above the upper boundary, are red.
+**Cell volts** uses a fixed scale for the selected battery type. The number and meter follow the average cell voltage. They turn red at or below the low boundary and above the upper boundary.
 
 | Battery type | Meter scale, V/cell | Low red boundary, V/cell | Upper boundary, V/cell |
 |---|---|---|---|
@@ -543,6 +541,8 @@ control endpoints.
 
 ![Flight diagnostics with no airborne source selected](images/flight-diagnostics.png)
 
+At 75% throttle, the five-second high-throttle requirement has been met, but only 12 of 60 seconds have elapsed. In the next example, 65 seconds have elapsed with zero throttle. Both conditions must be met for the count to increase.
+
 ![Flight diagnostics with an Always on ARM source and zero throttle](images/flight-diagnostics-always-on.png)
 
 ## 8. Preview
@@ -590,7 +590,7 @@ widget. Long-press still opens ETHOS's Reset flight / Reset telemetry / Reset ti
 </tr>
 <tr>
 <td><img src="images/native-voltdeck-lower-3-retro.png" alt="Standalone Watts"><br><b>Watts / Retro LCD</b></td>
-<td><img src="images/native-voltdeck-lower-4-numeric.png" alt="Average cell voltage on a black background"><br><b>Cell volts / Numeric</b><br>Black background; mAh display Remaining.</td>
+<td><img src="images/native-voltdeck-lower-4-numeric.png" alt="3.80 V average cell voltage"><br><b>Cell volts / Numeric</b><br>22.8 V across six cells gives 3.80 V per cell.</td>
 </tr>
 </table>
 

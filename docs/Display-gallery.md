@@ -2,7 +2,7 @@
 
 [Home](../README.md) | [Norsk](Visningsgalleri-norsk.md) | [Configuration](Configuration.md)
 
-The four main views and the Smart Fuel example show **VoltDeck 2026.12-v1** on the X20RS-EU simulator with ETHOS 26.2.1. All readings are illustrative. The other pictures show earlier menus and display options from 2026.10-v9 on ETHOS 26.1.2. See [image details](images/README.md).
+All [screenshots](images/README.md) show **VoltDeck 2026.12-v1** on the X20RS-EU simulator with ETHOS 26.2.1. The readings are illustrative.
 
 ## Deck and Digital, with and without a picture
 
@@ -36,7 +36,7 @@ The main views use **Lower deck > Show = RPM + W + cell**, **Meter style = Retro
 
 ## Aircraft, readings and telemetry
 
-The aircraft is an **Ultimate AMR 60 electric biplane**. The example pack is **6S Lipo, 3300 mAh**. The main four views use 22.8 V, 24.5 A, 620 mAh consumed, 2680 mAh remaining and 81%. Mechanical RPM is 8300 and ESC temperature is 57 °C. These are an illustrative sensor installation, not measurements of this aircraft.
+The four main views show an **Ultimate AMR 60 electric biplane** with a **6S LiPo, 3300 mAh**. At 22.8 V and 24.5 A, the example counter shows 620 mAh used. That leaves 2680 mAh, or 81%. The motor reads 8300 rpm and the ESC temperature is 57 °C.
 
 | Program role | Reading represented in this example | Suitable installation |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Compatible installations include [FrSky FAS100 ADV](https://frskyna.com/products
 
 ## Lower deck
 
-All eight choices are shown with **Numeric** and **Retro LCD**. Lower deck remains available in Digital. **Deck + Hidden** can show RPM, W, average cell voltage and Custom together; photo Deck and Digital keep three slots when Custom is added. Custom position sets the order.
+In Deck, **Numeric** shows values and **Retro LCD** adds horizontal bars. The white markers show peak RPM and power. With **Lower deck → Show → Hidden**, both examples look the same because the meters are off. Digital uses segmented meters for Retro LCD.
 
 | Lower deck | Required readings |
 | --- | --- |
@@ -68,7 +68,7 @@ All eight choices are shown with **Numeric** and **Retro LCD**. Lower deck remai
 | Voltage estimate | Pack V + chemistry + series-cell count |
 | RPM + Watts | RPM + pack V + propulsion A |
 | RPM + W + cell | RPM + pack V + propulsion A + cell count |
-| Hidden | No lower instruments; consumers used by battery/log/alerts still apply |
+| Hidden | The meters are hidden. Battery checks, logging and alerts still use their selected sources. |
 
 ### Numeric
 
@@ -77,7 +77,7 @@ All eight choices are shown with **Numeric** and **Retro LCD**. Lower deck remai
 
 ![Only Custom / Numeric](images/native-voltdeck-lower-1-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Only Custom**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Only Custom** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
@@ -86,7 +86,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM / Numeric](images/native-voltdeck-lower-2-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -95,7 +95,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Watts / Numeric](images/native-voltdeck-lower-3-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Watts**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Watts** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -104,7 +104,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Cell volts / Numeric](images/native-voltdeck-lower-4-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Cell volts**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Cell volts** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -113,7 +113,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Voltage estimate / Numeric](images/native-voltdeck-lower-5-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Voltage estimate**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Voltage estimate** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -122,7 +122,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + Watts / Numeric](images/native-voltdeck-lower-6-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + Watts**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + Watts** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -131,7 +131,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + W + cell / Numeric](images/native-voltdeck-lower-7-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -140,7 +140,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Hidden / Numeric](images/native-voltdeck-lower-8-numeric.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Hidden**; **Meter style = Numeric**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Hidden** · **Meter style = Numeric** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -151,7 +151,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Only Custom / Retro LCD](images/native-voltdeck-lower-1-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Only Custom**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Only Custom** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
@@ -160,7 +160,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM / Retro LCD](images/native-voltdeck-lower-2-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -169,7 +169,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Watts / Retro LCD](images/native-voltdeck-lower-3-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Watts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Watts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -178,7 +178,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Cell volts / Retro LCD](images/native-voltdeck-lower-4-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Cell volts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Cell volts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -187,7 +187,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Voltage estimate / Retro LCD](images/native-voltdeck-lower-5-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Voltage estimate**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Voltage estimate** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -196,7 +196,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + Watts / Retro LCD](images/native-voltdeck-lower-6-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + Watts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + Watts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -205,7 +205,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + W + cell / Retro LCD](images/native-voltdeck-lower-7-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -214,18 +214,20 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Hidden / Retro LCD](images/native-voltdeck-lower-8-retro.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = Hidden**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = Hidden** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
 ## Custom placement
+
+These three views use **RPM + Watts** and an ESC temperature sensor. **Custom position** moves the 57 °C reading from left to center to right. With **RPM + W + cell**, Deck can show all four fields when the picture is hidden. With a picture or in Digital, Custom replaces the cell field.
 
 <details>
 <summary>RPM + Watts + Custom / position 1</summary>
 
 ![RPM + Watts + Custom / position 1](images/native-voltdeck-custom-position-1.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + Watts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 1**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + Watts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 1**.
 
 </details>
 
@@ -234,7 +236,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + Watts + Custom / position 2](images/native-voltdeck-custom-position-2.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + Watts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 2**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + Watts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 2**.
 
 </details>
 
@@ -243,7 +245,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![RPM + Watts + Custom / position 3](images/native-voltdeck-custom-position-3.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + Watts**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + Watts** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
@@ -257,12 +259,14 @@ On a new model, choose LiPo or LiHV, capacity and series cells. Select pack volt
 
 ### Other methods
 
+Read the percentage at the right. **Consumed mAh** gives 81%, the **% sensor** reports 78% and the **Voltage estimate** gives 56% under load. The separate remaining capacity stays at 2680 mAh in all three examples because it uses the same consumption counter.
+
 <details>
 <summary>Consumed mAh</summary>
 
 ![Consumed mAh](images/native-voltdeck-battery-method-1.png)
 
-Settings: **Display style = Digital**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -271,7 +275,7 @@ Settings: **Display style = Digital**; **Image source = Hidden**; **Lower deck >
 
 ![Percent sensor](images/native-voltdeck-battery-method-2.png)
 
-Settings: **Display style = Digital**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = % sensor**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = % sensor** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -280,18 +284,20 @@ Settings: **Display style = Digital**; **Image source = Hidden**; **Lower deck >
 
 ![Voltage estimate](images/native-voltdeck-battery-method-3.png)
 
-Settings: **Display style = Digital**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Voltage estimate**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Voltage estimate** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
 ## mAh
+
+Changing **mAh display** switches between **CAPACITY LEFT** at 2680 mAh and **CONSUMED** at 620 mAh. The gauge stays at 81%.
 
 <details>
 <summary>Remaining mAh</summary>
 
 ![Remaining mAh](images/native-voltdeck-remaining-capacity.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
@@ -300,18 +306,18 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Consumed mAh](images/native-voltdeck-consumed-capacity.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Consumed**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Consumed** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
 ## RPM
 
 <details>
-<summary>KV estimate, not measured RPM</summary>
+<summary>Estimated speed from KV and voltage</summary>
 
-![KV estimate, not measured RPM](images/native-voltdeck-kv-estimate.png)
+![Estimated speed from KV and voltage](images/native-voltdeck-kv-estimate.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = KV x volts (est.)**; **Motor KV = 500**; **Estimate factor = 90%** (**Advanced settings**).
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = KV x volts (est.)** · **Motor KV = 500** · **Estimate factor = 90%** (**Advanced settings**).
 
 </details>
 
@@ -320,7 +326,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Measured mechanical RPM](images/native-voltdeck-measured-rpm.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -331,7 +337,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Radio theme](images/native-voltdeck-radio-theme.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Background = Radio theme**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Background = Radio theme**.
 
 </details>
 
@@ -340,18 +346,20 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Custom background/accent](images/native-voltdeck-custom-theme.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Background = Custom**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Background = Custom**.
 
 </details>
 
 ## Missing data and warnings
+
+During a telemetry gap, **NO PACK VOLTAGE** and dashes replace live readings. The recorded peaks remain visible. The second screen shows **LOW BATTERY** at 22%, with 726 mAh left in the 3300 mAh pack.
 
 <details>
 <summary>Configured source unavailable</summary>
 
 ![Configured source unavailable](images/native-voltdeck-missing-telemetry.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**; **Custom = ESC temperature (°C)**; **Custom position = 3**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Custom = ESC temperature (°C)** · **Custom position = 3**.
 
 </details>
 
@@ -360,7 +368,7 @@ Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Sh
 
 ![Low battery](images/native-voltdeck-low-battery.png)
 
-Settings: **Display style = Deck**; **Image source = Hidden**; **Lower deck > Show = RPM + W + cell**; **Meter style = Retro LCD**; **Remaining from = Consumed mAh**; **mAh display = Remaining**; **RPM value = Measured RPM**.
+**Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 

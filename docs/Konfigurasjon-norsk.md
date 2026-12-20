@@ -18,7 +18,7 @@ Ta kopi av ETHOS-modellene og **hele** `/scripts/` før oppgradering. Ta med lø
 | Smart Fuel eller ufullstendig batterioppsett med vanlige startgrenser | VD9 |
 | Egne grenser for Smart warning eller Smart critical | VD10 |
 
-VoltDeck leser VD5 til og med VD8. Novemberutgavene kan ikke lese VD9 eller VD10. Den eldre utgaven 2026.10-v10 kan heller ikke lese VD8. Kildefeltene i modellens VD4-format beholder rekkefølgen. Modellinnstillinger ligger i `vc3*.cfg`, kildekopier i `vs*.cfg` og flytellere i `.dat`.
+VoltDeck leser VD5 til og med VD10. Novemberutgavene kan ikke lese VD9 eller VD10. Den eldre utgaven 2026.10-v10 kan heller ikke lese VD8. Kildefeltene i modellens VD4-format beholder rekkefølgen. Modellinnstillinger ligger i `vc3*.cfg`, kildekopier i `vs*.cfg` og flytellere i `.dat`.
 
 Ved tilbakeføring tar du først en egen kopi av dagens oppsett. Installer den eldre utgaven og gjenopprett modell og skript fra samme sikkerhetskopi før oppstart. Hvert a/b-par skal ha akkurat de samme filene som før, enten null, én eller to. En ekstra fil fra ny versjon kan sperre lesing i en eldre utgave. Bevar filene for andre modeller og de opprinnelige kontrollsummene.
 
@@ -34,11 +34,9 @@ Grå felt er inaktive for valgt metode eller visning. Lagrede verdier beholdes
 når du bytter tilbake. Kildevelgeren bruker ETHOS sin vanlige liste; kontroller
 både kildetype, enhet og navn.
 
-Oppsettsbildene viser simulatorens menyfelt. Velg sensorene som finnes i din
-modell; tabellene forklarer hva kildene skal måle. Visningseksemplene for
-hovedskjerm og flylogg bruker illustrative verdier.
+Alle [skjermbildene](images/README.md) viser VoltDeck 2026.12-v1 i X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler. Bruk tabellene til å velge riktige sensorer for din modell.
 
-Enkelte bilder viser tidligere menyer. Se tabellene for dagens felt. Velg et fullskjermsfelt ved **Full screen required**. Widgeten prøver på nytt automatisk ved **Screen size unavailable**.
+Velg et fullskjermsfelt ved **Full screen required**. Widgeten prøver på nytt automatisk ved **Screen size unavailable**.
 
 <table>
 <tr>
@@ -65,16 +63,18 @@ På ETHOS 26.2.1 kontrollerer **Configure widget → Sensor setup** aktive kilde
 
 Kontroller brytere, gass, tidtakere og andre manuelle valg i egne felt. Bytte av batterikilde eller RPM-kilde i Smart Fuel utløser ny batterikontroll.
 
+### Velg blant sensorforslagene
+
+I dette eksemplet foreslår VoltDeck fire kilder og ber deg vurdere fem felt til. Når du velger to RF-kilder, blir det seks kilder å lagre. Felt du ikke bruker, kan stå tomme. Navn og antall treff avhenger av modellen din.
+
+<table>
+<tr><td><img src="images/sensor-setup-menu.png" alt="Sensor setup under Advanced settings"><br><b>Åpne Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Fire kildeforslag og fem felt å vurdere"><br><b>Kontroller ESC-sensorene</b></td></tr>
+<tr><td><img src="images/sensor-setup-choices.png" alt="Valg for RF1 mellom RSSI og VFR på 2,4 GHz og 900 MHz"><br><b>Velg RF-kilder</b></td><td><img src="images/sensor-setup-confirm.png" alt="Spørsmål om å lagre seks valgte kilder"><br><b>Bekreft de seks valgene</b></td></tr>
+</table>
+
 ### Gjenopprett kildevalg
 
 Med én VoltDeck-widget på modellen lagres kildevalg vekselvis i to filer under `/scripts/`. Er hele kildeblokken tom, kan **Source backup → Review... → Restore** hente tilbake kilder som stemmer overens. Se gjennom alle valgene. Felt uten treff og enkeltfelt du har tømt, forblir tomme. Batterigodkjenning og flyhistorikk følger ikke med. Ved **Source backup not updated** kontrollerer du lagringsplassen før modellbytte.
-
-<table>
-<tr><td><img src="images/sensor-setup-menu.png" alt="VoltDeck konfigurasjon og versjon"><br><b>Åpne Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Sensorforslag"><br><b>Finn passende sensorer</b></td></tr>
-<tr><td><img src="images/sensor-setup-choices.png" alt="Valg mellom passende radiosignalkilder"><br><b>Velg mellom flere treff</b></td><td><img src="images/sensor-setup-confirm.png" alt="Bekreftelse før lagring"><br><b>Bekreft før lagring</b></td></tr>
-</table>
-
-Bildet av **Remap sensors** og Smart Fuel-eksemplet viser VoltDeck 2026.12-v1 i X20RS-EU-simulatoren med ETHOS 26.2.1. De fire eldre bildene av sensorforslag over viser VoltDeck 2026.11-v2 i ETHOS 26.2.0 RC2-simulatoren for X20RS med eksempelsensorer. Navn og antall treff avhenger av modellen din.
 
 ## 1. Appearance
 
@@ -120,7 +120,7 @@ se [NOTICE](../NOTICE.md) for bruksvilkår.
 
 ![Batteriinnstillinger](images/voltdeck-setup-battery.png)
 
-Velg **Battery type**, **Capacity** og **Cells** ved første oppsett. Feltene er tomme fra start. VoltDeck viser **SET UP BATTERY** til du har valgt alle tre. Eksisterende modeller beholder batterivalgene. Det eldre menybildet over viser bare noen av feltene.
+Velg **Battery type**, **Capacity** og **Cells** ved første oppsett. Feltene er tomme fra start. VoltDeck viser **SET UP BATTERY** til du har valgt alle tre. Eksisterende modeller beholder batterivalgene.
 
 | Felt | Hva du velger |
 | --- | --- |
@@ -133,6 +133,10 @@ Velg **Battery type**, **Capacity** og **Cells** ved første oppsett. Feltene er
 | Smart warning / Smart critical (Advanced settings) | Startgrenser, normalt 70 % og 50 %. Warning kan settes til 2–100 % og critical til 1–99 %. Når du endrer den ene grensen, kan den andre flyttes slik at critical alltid er lavest. |
 
 ### Smart Fuel
+
+| Batterimetode | Startgrenser under Advanced settings |
+| --- | --- |
+| ![Batterimetode](images/voltdeck-setup-battery-method.png) | ![Startgrenser under Advanced settings](images/voltdeck-setup-smart-limits.png) |
 
 Velg **Pack voltage**, **Current** og **Consumed mAh** fra samme batteri. Bruk telemetrisensorer med riktige enheter. Under **Flight log** velger du den faktiske **Arm switch** for manuell godkjenning, også når logging er av.
 
@@ -212,7 +216,7 @@ avrundede prosentene fra hverandre, kan resultatet derfor bli 0,1 poeng lavere.
 | Avvik | Resultat |
 |---|---|
 | 10 prosentpoeng eller mindre | Godtas automatisk; beregnet prosent og batterisegmentene vises. |
-| Over 10, til og med 20 prosentpoeng | **CHECK PACK/COUNTER** beholdes i rødt og gjenværende lading er ukjent. Kontroller batteri og sensor, og bruk **Accept battery...** for å lese begge prosentene og avviket før bekreftelse. |
+| Over 10, til og med 20 prosentpoeng | **CHECK PACK/COUNTER** vises i oransje på Deck og rødt på Digital. Gjenværende lading er ukjent. Kontroller batteri og sensor, og bruk **Accept battery...** for å lese begge prosentene og avviket før bekreftelse. |
 | Over 20 prosentpoeng | Gjenværende lading forblir ukjent. Rett lading, batteriinnstillinger eller forbruksavlesning; menyen kan ikke omgå denne grensen. |
 
 **Accept battery...** viser hva som hindrer kontrollen, blant annet
@@ -265,14 +269,14 @@ En bestått kontroll garanterer ikke en bestemt reserve ved landing.
 <table>
 <tr>
 <td><img src="images/battery-checking.png" alt="Batterikontroll pågår"><br><b>Checking pack</b><br>Gjenværende lading er ukjent under kontrollen ved stabil, lav strøm.</td>
-<td><img src="images/battery-manual-confirm.png" alt="Bekreftelse med 14 prosentpoeng avvik"><br><b>Manuell bekreftelse</b><br>Les begge estimatene og avviket før du godtar telleren.</td>
+<td><img src="images/battery-manual-confirm.png" alt="Bekreftelse med 14 prosentpoeng avvik"><br><b>Manuell bekreftelse</b><br>Telleren viser 64 % og spenningsanslaget er 50 %. Kontroller batteriet før du godtar avviket på 14 prosentpoeng.</td>
 </tr>
 <tr>
-<td><img src="images/battery-counter-check.png" alt="Varsel om forbrukstelleren"><br><b>Check pack/counter</b><br>6S Lipo ved 22,9 V, 303 mAh og 0 A: gjenværende lading er ukjent.</td>
-<td><img src="images/battery-blocked-dialog.png" alt="Avvik over 20 prosentpoeng med bare Close-knapp"><br><b>Over 20 prosentpoeng</b><br>Dialogen forklarer spriket; det kan ikke godkjennes.</td>
+<td><img src="images/battery-counter-check.png" alt="Varsel om forbrukstelleren"><br><b>Check pack/counter</b><br>Gjenværende lading er ukjent for dette 6S LiPo-batteriet ved 22,9 V, 303 mAh og 0 A.</td>
+<td><img src="images/battery-blocked-dialog.png" alt="Avvik over 20 prosentpoeng med bare Close-knapp"><br><b>Over 20 prosentpoeng</b><br>Avviket er 38,4 prosentpoeng. Du kan bare velge Close.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="images/battery-cells-check.png" width="400" alt="Varsel om celletall eller batteritype"><br><b>Check cells/type</b><br>25,2 V med 5S valgt: rett batterioppsettet.</td>
+<td colspan="2"><img src="images/battery-cells-check.png" width="400" alt="Varsel om celletall eller batteritype"><br><b>Check cells/type</b><br>Med 5S valgt tilsvarer 25,2 V hele 5,04 V per celle. Kontroller celletall og batteritype.</td>
 </tr>
 </table>
 
@@ -295,6 +299,8 @@ Disse valgene endrer ikke ETHOS sine egne telemetrialarmer.
 ## 3. Telemetry
 
 ![Telemetrikilder](images/voltdeck-setup-telemetry.png)
+
+I simulatoren hører **SFPack**, **SFCurr** og **SFUsed** til samme batteri. Velg kildene for spenning, strøm og forbruk på din modell.
 
 ![Resterende telemetrikilder](images/voltdeck-setup-telemetry-more.png)
 
@@ -375,15 +381,15 @@ Dette er visuelle grenser. De setter ikke radioens alarmer;
 
 | Felt | Funksjon |
 |---|---|
-| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** eller **Hidden**. En valgt Custom-kilde legger til en rad i visningen. |
-| Meter style | **Numeric** gir tall; **Retro LCD** gir tall med segmentert måler. Inaktivt med **Hidden**. |
-| Custom source | En egnet tallkilde, tilgjengelig når Show ikke er **Hidden**. Enheten kommer fra kilden. Velg **---** for å fjerne den ekstra raden. |
-| Custom position | Plass **1**, **2** eller **3**, regnet ovenfra. Aktivt når en Custom-kilde vises sammen med andre verdier. Med færre rader blir en plass etter siste rad satt sist. |
+| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** eller **Hidden**. En valgt Custom-kilde vises sammen med de andre verdiene. |
+| Meter style | **Numeric** viser tallene. **Retro LCD** legger til liggende søyler på Deck og segmenterte målere på Digital. Valget er inaktivt når **Show** står på **Hidden**. |
+| Custom source | En egnet tallkilde, tilgjengelig når Show ikke er **Hidden**. Enheten kommer fra kilden. Velg **---** for å fjerne det ekstra feltet. |
+| Custom position | Velg **1**, **2** eller **3** regnet fra venstre på Deck og ovenfra på Digital. Velger du en plass etter siste felt, vises Custom sist. |
 | Custom label | Aktivt når Custom er med i visningen. Tomt felt bruker kildenavnet. |
 | Custom min (Advanced settings) | Målerens nedre grense; aktivt når Custom er med i **Retro LCD**. |
 | Custom max (Advanced settings) | Målerens øvre grense; aktivt når Custom er med i **Retro LCD**. Må overstige minimum. |
 | Decimals (-1 auto) (Advanced settings) | Aktivt når Custom er med. **-1** følger kildens desimaler; 0–3 velger fast antall. |
-| Red zone (Advanced settings) | Starten på rødt område, som prosent av målerens skala, for **RPM**, **Watts** og **Custom** med **Retro LCD**. Cell volts og Voltage estimate bruker batterigrenser i stedet. |
+| Red zone (Advanced settings) | Angir hvor mange prosent av skalaen som må nås før **Retro LCD** på Digital viser røde segmenter for RPM, Watts og Custom. Cell volts og Voltage estimate bruker batterigrensene. |
 | Watt max (Advanced settings) | Øvre grense i W, aktivt når **Watts** inngår i en **Retro LCD**-visning. |
 
 Watt beregnes fra **Pack voltage × Current**, uten behov for en egen effektsensor.
@@ -393,13 +399,9 @@ kan vises samtidig som hovedbatteriets prosent beregnes fra forbruk.
 
 ### Eksempel: turtall, effekt og ESC-temperatur
 
-Sett **Show = RPM + Watts**, velg ESC-ens temperatursensor som **Custom source**,
-og sett **Custom position = 3**. Da vises RPM, Watts og ESC-temperatur.
-Temperaturkilden bør ha °C som enhet; målergrensene kan for eksempel være
-0–100 °C. Grensene setter bare skalaen, ikke en temperaturalarm.
-**Only Custom** viser bare denne kilden.
+Sett **Show = RPM + Watts** og velg temperatursensoren i ESC-en som **Custom source**. Eksemplet bruker **Custom position = 3** og skalaen 0–150 °C. Grensene styrer bare målerskalaen. Velg **Only Custom** for å vise denne kilden alene.
 
-| Custom position | Rad 1 | Rad 2 | Rad 3 |
+| Custom position | Første felt | Andre felt | Tredje felt |
 |---|---|---|---|
 | 1 | Custom | RPM | Watts |
 | 2 | RPM | Custom | Watts |
@@ -407,17 +409,13 @@ Temperaturkilden bør ha °C som enhet; målergrensene kan for eksempel være
 
 Med **Deck + Image source = Hidden** fordeles de valgte verdiene over den nedre instrumentstripen. **RPM + W + cell** sammen med Custom viser alle fire verdier. **Custom position** 1–3 beholdes som plassering, og Custom får ikke en ny MAX-verdi.
 
-Deck med bilde og Digital beholder maksimalt tre rader: med **RPM + W + cell** erstatter Custom celleraden. Fjernes Custom, kommer celleraden tilbake. **Lower deck > Show = Hidden** skjuler hele nedre instrumentstripe og gir hovedmålingene mer plass.
-En valgt kilde beholder raden ved telemetribortfall og viser ukjent verdi til
-målingene kommer tilbake.
+Deck med bilde og Digital har plass til tre felt. Med **RPM + W + cell** erstatter Custom cellefeltet. Fjern Custom for å få det tilbake. **Lower deck → Show → Hidden** skjuler hele instrumentstripen. Ved telemetribortfall viser feltet streker til målingene er tilbake.
 
 ![RPM, Watts og Custom-temperatur](images/native-voltdeck-custom-position-3.png)
 
 ### Cellevolt: skala og farger
 
-**Cell volts** har en fast skala for valgt batteritype, i stedet for å starte på
-null. Både tallet og de fylte målersegmentene følger cellespenningen. Verdier
-på eller under nedre grense, og over øvre grense, er røde.
+**Cell volts** har en fast skala for valgt batteritype. Tallet og måleren følger gjennomsnittlig cellespenning. De blir røde ved og under nedre grense og over øvre grense.
 
 | Battery type | Målerskala, V/celle | Nedre rødgrense, V/celle | Øvre grense, V/celle |
 |---|---|---|---|
@@ -543,6 +541,8 @@ Hold motoren sikkert deaktivert mens du kontrollerer gassendepunkter.
 
 ![Flydiagnostikk uten valgt airborne-kilde](images/flight-diagnostics.png)
 
+Her er gassen på 75 %. Kravet om fem sekunder over gassgrensen er oppfylt, men bare 12 av 60 sekunder er registrert. I neste eksempel har det gått 65 sekunder med gassen på null. Begge tidskrav må være oppfylt før telleren øker.
+
 ![Flydiagnostikk med Always on som ARM-kilde og null gass](images/flight-diagnostics-always-on.png)
 
 ## 8. Preview
@@ -590,7 +590,7 @@ fokus. Langt trykk åpner fortsatt ETHOS-menyen Reset flight / Reset telemetry /
 </tr>
 <tr>
 <td><img src="images/native-voltdeck-lower-3-retro.png" alt="Watt som LCD"><br><b>Watts / Retro LCD</b></td>
-<td><img src="images/native-voltdeck-lower-4-numeric.png" alt="Gjennomsnittlig cellevolt på svart bakgrunn"><br><b>Cell volts / Numeric</b><br>Svart bakgrunn; mAh display Remaining.</td>
+<td><img src="images/native-voltdeck-lower-4-numeric.png" alt="3,80 V i gjennomsnitt per celle"><br><b>Cell volts / Numeric</b><br>22,8 V fordelt på seks celler gir 3,80 V per celle.</td>
 </tr>
 </table>
 
