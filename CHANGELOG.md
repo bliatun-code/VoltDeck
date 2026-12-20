@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12-v2 - 2026-12-20
+
+- On custom backgrounds, Deck now draws the battery outline and terminal with or without a model picture.
+- Peak markers are visible again for RPM and power in Deck and for RPM in Digital.
+- On ETHOS 1.6.8, light custom backgrounds now use dark text and markers.
+
 ## 2026.12-v1 - 2026-12-20
 
 - New setups use Smart Fuel for LiPo and LiHV packs. Choose battery type, capacity and cell count on first use. Saved selections are preserved.

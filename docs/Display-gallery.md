@@ -2,7 +2,7 @@
 
 [Home](../README.md) | [Norsk](Visningsgalleri-norsk.md) | [Configuration](Configuration.md)
 
-All [screenshots](images/README.md) show **VoltDeck 2026.12-v1** on the X20RS-EU simulator with ETHOS 26.2.1. The readings are illustrative.
+The [screenshots](images/README.md) come from the X20RS-EU simulator running ETHOS 26.2.1. The readings are illustrative.
 
 ## Deck and Digital, with and without a picture
 
@@ -347,6 +347,19 @@ Changing **mAh display** switches between **CAPACITY LEFT** at 2680 mAh and **CO
 ![Custom background/accent](images/native-voltdeck-custom-theme.png)
 
 **Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Background = Custom**.
+
+The battery outline, terminal and peak markers turn light on the dark background.
+
+</details>
+
+<details>
+<summary>Light custom background with a model picture</summary>
+
+![Battery at 81% with a dark outline and terminal on a white background](images/voltdeck-custom-frame.png)
+
+**Display style = Deck** · **Background = Custom** · **Image source = Selected model**.
+
+The two ticks below the model show peak motor speed (9,300 rpm) and power (872 W). The live readings are 8,300 rpm and 559 W.
 
 </details>
 

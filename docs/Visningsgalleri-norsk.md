@@ -2,7 +2,7 @@
 
 [Home](../README.md) | [English](Display-gallery.md) | [Oppsett](Konfigurasjon-norsk.md)
 
-Alle [skjermbildene](images/README.md) viser **VoltDeck 2026.12-v1** i X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler.
+[Skjermbildene](images/README.md) er fra X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler.
 
 ## Deck og Digital, med og uten bilde
 
@@ -347,6 +347,19 @@ Med **mAh display** veksler du mellom **CAPACITY LEFT** på 2680 mAh og **CONSUM
 ![Egen bakgrunns- og aksentfarge](images/native-voltdeck-custom-theme.png)
 
 **Display style = Deck** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Consumed mAh** · **mAh display = Remaining** · **RPM value = Measured RPM** · **Background = Custom**.
+
+På mørk bakgrunn blir batterirammen, polen og strekene for toppverdiene lyse.
+
+</details>
+
+<details>
+<summary>Lys bakgrunn med modellbilde</summary>
+
+![Batteri på 81 % med mørk ramme og pol på hvit bakgrunn](images/voltdeck-custom-frame.png)
+
+**Display style = Deck** · **Background = Custom** · **Image source = Selected model**.
+
+Strekene under modellbildet viser høyeste turtall (9 300 o/min) og effekt (872 W). Akkurat nå er turtallet 8 300 o/min og effekten 559 W.
 
 </details>
 

@@ -1,9 +1,9 @@
 # VoltDeck
 A full-screen battery and power dashboard for electric models on FrSky ETHOS. This guide covers ETHOS 26.2.1 and the manual source fields on 1.6.8.
 
-**VoltDeck 2026.12-v1** · Suite 26.12.1
+**VoltDeck 2026.12-v2** · Suite 26.12.2
 
-[Download VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v1)
+[Download VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v2)
 
 <table>
 <tr>
@@ -14,9 +14,13 @@ A full-screen battery and power dashboard for electric models on FrSky ETHOS. Th
 <td><img src="docs/images/native-voltdeck-digital-photo.png" alt="Digital Power / model picture" width="400"><br><b>Digital Power / model picture</b></td>
 <td><img src="docs/images/native-voltdeck-digital-hidden.png" alt="Digital Power / Hidden" width="400"><br><b>Digital Power / Hidden</b></td>
 </tr>
+<tr>
+<td><img src="docs/images/native-voltdeck-custom-theme.png" alt="Battery outline and peak markers on a dark background" width="400"><br><b>Deck / dark Custom background</b></td>
+<td><img src="docs/images/voltdeck-custom-frame.png" alt="Battery at 81% with a dark outline and terminal on a white background" width="400"><br><b>Deck / light Custom background</b></td>
+</tr>
 </table>
 
-All [screenshots](docs/images/README.md) show VoltDeck 2026.12-v1 on the X20RS-EU simulator running ETHOS 26.2.1. The telemetry values are examples.
+The [screenshots](docs/images/README.md) come from the X20RS-EU simulator running ETHOS 26.2.1. The telemetry values are examples.
 
 [Full display gallery and sensor setups](docs/Display-gallery.md) |
 [Norsk visningsgalleri](docs/Visningsgalleri-norsk.md) |
@@ -40,6 +44,8 @@ See [Smart Fuel](docs/Configuration.md#smart-fuel) for thresholds, counter check
 ## Display style and model picture
 
 **Deck** pairs a vertical charge gauge with pack voltage, current and mAh. Hiding the picture also reveals the 30% reserve mark. **Digital** puts input power and current first. A repeated power row can show the peak and scale.
+
+With **Background → Custom**, the battery outline, terminal and peak markers switch between light and dark for contrast. Digital uses a horizontal charge bar.
 
 Choose **Image source → Selected model**, **Image file** or **Hidden** independently of style. Hidden gives the picture area to the instruments. If an image fails to load, its area shows the error.
 
@@ -89,12 +95,12 @@ Discover sensors in ETHOS first. In **Configure widget → Sensor setup**, use *
 
 **Before upgrading**, back up your ETHOS models and the complete `/scripts/` folder. New settings can be unreadable in earlier versions. See [backup and rollback](docs/Configuration.md#backup-and-rollback).
 
-Download [VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) from the release assets. Use one of these installation methods.
+Download [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) from the release assets. Use one of these installation methods.
 
 - In **FrSky Suite → Lua library → Install Lua Scripts**, select the unopened ZIP and click **Install scripts**.
 - For manual installation, extract all six files into `/scripts/VoltDeck/`. Both `main.lua` and `deck.lua` are required.
 
-Restart ETHOS. Select **VoltDeck** in a full-screen widget area on first use. Check **2026.12-v1** at the top of **Configure widget**. Suite shows **26.12.1**. If the installed version still looks old, reopen **Lua library** and see [installation troubleshooting](docs/VoltDeck.md#installation).
+Restart ETHOS. Select **VoltDeck** in a full-screen widget area on first use. Check **2026.12-v2** at the top of **Configure widget**. Suite shows **26.12.2**. If the installed version still looks old, reopen **Lua library** and see [installation troubleshooting](docs/VoltDeck.md#installation).
 
 ## Pack sessions and last flight
 

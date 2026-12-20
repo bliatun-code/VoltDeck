@@ -4,9 +4,9 @@
 
 [Hjem](../README.md) | [Installasjon](../README.md#install-voltdeck) | [English](Configuration.md)
 
-Bruk [VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip). Ta sikkerhetskopi først. Velg ZIP-filen i **FrSky Suite → Lua library → Install Lua Scripts** og trykk **Install scripts**. Ved manuell installasjon pakker du ut alle seks filene i `/scripts/VoltDeck/`. Både `main.lua` og `deck.lua` må være med.
+Bruk [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip). Ta sikkerhetskopi først. Velg ZIP-filen i **FrSky Suite → Lua library → Install Lua Scripts** og trykk **Install scripts**. Ved manuell installasjon pakker du ut alle seks filene i `/scripts/VoltDeck/`. Både `main.lua` og `deck.lua` må være med.
 
-Start ETHOS på nytt. Velg VoltDeck i et felt som fyller hele skjermen. Kontroller **2026.12-v1** øverst i **Configure widget**. Suite viser **26.12.1**. Åpne **Lua library** på nytt hvis listen viser en eldre versjon. Viser widgeten fortsatt feil versjon etter omstart, fjern bare `/scripts/VoltDeck/main.luac` og start ETHOS på nytt.
+Start ETHOS på nytt. Velg VoltDeck i et felt som fyller hele skjermen. Kontroller **2026.12-v2** øverst i **Configure widget**. Suite viser **26.12.2**. Åpne **Lua library** på nytt hvis listen viser en eldre versjon. Viser widgeten fortsatt feil versjon etter omstart, fjern bare `/scripts/VoltDeck/main.luac` og start ETHOS på nytt.
 
 ## Sikkerhetskopi og tilbakeføring
 
@@ -34,7 +34,7 @@ Grå felt er inaktive for valgt metode eller visning. Lagrede verdier beholdes
 når du bytter tilbake. Kildevelgeren bruker ETHOS sin vanlige liste; kontroller
 både kildetype, enhet og navn.
 
-Alle [skjermbildene](images/README.md) viser VoltDeck 2026.12-v1 i X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler. Bruk tabellene til å velge riktige sensorer for din modell.
+[Skjermbildene](images/README.md) er fra X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler. Bruk tabellene til å velge riktige sensorer for din modell.
 
 Velg et fullskjermsfelt ved **Full screen required**. Widgeten prøver på nytt automatisk ved **Screen size unavailable**.
 
@@ -96,6 +96,12 @@ Med én VoltDeck-widget på modellen lagres kildevalg vekselvis i to filer under
 | Image file | Aktivt med **Image file**. Velg bilde fra `/bitmaps/models`. |
 
 **Deck** er standard og viser vertikal batterimåler, stor prosentverdi og kontrollstatus. Med **Hidden** får du også reservegrensen på 30 %. **Digital** viser effekt og strøm øverst. Når effekten allerede vises der, kan den nedre raden vise toppeffekt og skala. Lagret stil beholdes.
+
+Velg **Background → Custom** og sett **Background color**. Bruk en farge som gjør det lett å skille grønne, gule og røde verdier fra bakgrunnen. På lys bakgrunn blir batterirammen, polen og strekene for toppverdiene mørke. Digital viser batterinivået liggende.
+
+![Batteri på 81 % med mørk ramme og pol på hvit bakgrunn](images/voltdeck-custom-frame.png)
+
+Strekene under modellbildet viser høyeste turtall (9 300 o/min) og effekt (872 W). Akkurat nå er turtallet 8 300 o/min og effekten 559 W.
 
 **Image source** er et eget valg i begge stiler: **Selected model**, **Image file** eller **Hidden**. Med Hidden brukes bildeplassen til større målinger. I Deck beholder et valgt modellbilde den kjente sammensetningen. En bildefeil beholder bildeplassen og viser feilen; manglende telemetri flytter heller ikke instrumentene.
 

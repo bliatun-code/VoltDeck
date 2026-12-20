@@ -4,7 +4,7 @@
 
 [Home](../README.md) | [Installation](../README.md#install-voltdeck) | [Norsk](Konfigurasjon-norsk.md)
 
-Use the [VoltDeck-2026.12-v1.zip release package](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip). Back up first, then open **FrSky Suite → Lua library → Install Lua Scripts** and select the ZIP. Restart ETHOS. Check **2026.12-v1** in **Configure widget**. Suite shows **26.12.1**.
+Use the [VoltDeck-2026.12-v2.zip release package](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip). Back up first, then open **FrSky Suite → Lua library → Install Lua Scripts** and select the ZIP. Restart ETHOS. Check **2026.12-v2** in **Configure widget**. Suite shows **26.12.2**.
 
 ## Backup and rollback
 
@@ -34,7 +34,7 @@ Grey fields are inactive for the current method or display. Their saved values
 remain available when you change back. Source pickers use ETHOS's normal source
 list; check the source type and unit as well as its name.
 
-The [screenshots](images/README.md) show VoltDeck 2026.12-v1 on the X20RS-EU simulator running ETHOS 26.2.1. The readings are examples. Use the tables to match each field to a sensor on your model.
+The [screenshots](images/README.md) come from the X20RS-EU simulator running ETHOS 26.2.1. The readings are examples. Use the tables to match each field to a sensor on your model.
 
 Choose a full-screen area if **Full screen required** appears. The widget retries automatically if it shows **Screen size unavailable**.
 
@@ -96,6 +96,12 @@ With one VoltDeck widget on the model, the app saves alternating source copies u
 | Image file | Active with **Image file**. Choose an image from `/bitmaps/models`. |
 
 **Deck** is the default. It shows a vertical battery gauge, charge percentage and check status. **Hidden** adds the 30% reserve mark. **Digital** puts power and current first. When live watts are already shown, the lower power row can show peak power and scale. Saved styles are retained.
+
+Choose **Background → Custom** and set **Background color**. Pick a color that keeps green, yellow and red readings easy to see. On a light background, the battery outline, terminal and peak markers turn dark. Digital uses a horizontal charge bar.
+
+![Battery at 81% with a dark outline and terminal on a white background](images/voltdeck-custom-frame.png)
+
+The two ticks below the model show peak motor speed (9,300 rpm) and power (872 W). The live readings are 8,300 rpm and 559 W.
 
 **Image source** is independent in both styles: **Selected model**, **Image file** or **Hidden**. Hidden gives the picture area to larger readings. In Deck, a selected model picture keeps the familiar composition. A failed image keeps its area and shows the error; missing telemetry also retains instrument positions.
 

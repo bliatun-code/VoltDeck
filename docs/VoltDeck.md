@@ -23,7 +23,7 @@ See the [illustrated configuration guide](Configuration.md) or the
 
 ## Installation
 
-Back up the ETHOS models and **all** of `/scripts/` first. Download [VoltDeck-2026.12-v1.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v1/VoltDeck-2026.12-v1.zip) from the [release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v1).
+Back up the ETHOS models and **all** of `/scripts/` first. Download [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) from the [release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v2).
 
 - In **FrSky Suite → Lua library → Install Lua Scripts**, select the complete ZIP and click **Install scripts**.
 - For manual installation, extract all six files into `/scripts/VoltDeck/`. Keep both Lua files together.
@@ -32,7 +32,7 @@ Restart ETHOS after installation.
 On first installation, create a full-screen widget area and select **VoltDeck**. Select your model's
 telemetry sources, battery type, capacity and cell count in the widget configuration.
 Open **Configure widget** from the widget menu and check the version at the top.
-Suite displays this release as **26.12.1**.
+Suite displays this release as **26.12.2**.
 If Suite's installed entry has not refreshed, leave and reopen **Lua library**.
 
 If the widget still shows an older version after restarting, reconnect the radio,
