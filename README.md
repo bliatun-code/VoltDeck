@@ -1,9 +1,9 @@
 # VoltDeck
 A full-screen battery and power dashboard for electric models on FrSky ETHOS. This guide covers ETHOS 26.2.1 and the manual source fields on 1.6.8.
 
-**VoltDeck 2026.12-v2** · Suite 26.12.2
+**VoltDeck 2026.12-v3** · Suite 26.12.3
 
-[Download VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v2)
+[Download VoltDeck-2026.12-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v3/VoltDeck-2026.12-v3.zip) | [Release notes](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v3)
 
 <table>
 <tr>
@@ -33,9 +33,9 @@ The example model is an Ultimate AMR 60 with a 6S 3300 mAh LiPo, measured RPM an
 
 ## Getting started with Smart Fuel
 
-New setups use **Smart Fuel**. Saved models keep their selected method. Open **Configure widget → Battery** and fill in **Battery type**, **Capacity** and **Cells**. These fields start blank.
+New setups use **Smart Fuel**. Saved models keep their selected method. Open **Configure widget → Battery** and fill in **Chemistry**, **Capacity** and **Cells**. These fields start blank.
 
-1. For a LiPo or LiHV pack, select **Pack voltage**, **Current** and **Consumed mAh** from that same battery. Set **mAh display → Remaining** to see the estimated charge left.
+1. For a LiPo or LiHV pack, open **Sensor setup** and select **Pack voltage**, **Current** and **Consumed mAh** from that same battery. Set **mAh display → Remaining** to see the estimated charge left.
 2. Select **Arm switch** under **Flight log** so you can accept a yellow start. Disarm, keep the motor stopped and wait for **CHECKING PACK** to finish its ten-second check.
 3. With a zero counter or a large mismatch, the lower estimate sets the starting level. At 50–69% a single repeating beep asks you to check the pack. **Accept battery... → Confirm** silences it without changing the charge. Below 50%, the double beep cannot be silenced by acceptance.
 
@@ -43,7 +43,7 @@ See [Smart Fuel](docs/Configuration.md#smart-fuel) for thresholds, counter check
 
 ## Display style and model picture
 
-**Deck** pairs a vertical charge gauge with pack voltage, current and mAh. Hiding the picture also reveals the 30% reserve mark. **Digital** puts input power and current first. A repeated power row can show the peak and scale.
+**Deck** pairs a vertical charge gauge with pack voltage, current and mAh. Hiding the picture also shows your battery reserve. **Digital** puts input power and current first. A repeated power row can show the peak and scale.
 
 With **Background → Custom**, the battery outline, terminal and peak markers switch between light and dark for contrast. Digital uses a horizontal charge bar.
 
@@ -76,7 +76,8 @@ Changing style or image does not change calculation methods, telemetry sources, 
 - Active model name and optional reuse of its selected model picture.
 - Radio theme, black or user-selected background and accent colors.
 - Smart Fuel, checked consumption, sensor percentage or a live voltage estimate.
-- Adjustable Smart Fuel start warnings and a separate low-battery WAV alert.
+- Alerts for low battery and low receiver voltage are on from the start, with limits you can change.
+- Adjustable Smart Fuel start warnings.
 - Measured RPM, a labelled KV estimate, Watts, average cell voltage or custom telemetry.
 - Numeric values or Retro LCD meters. Deck with the picture hidden can show RPM, watts, cell voltage and Custom together.
 - Custom telemetry alongside a preset, with a choice of positions 1, 2 or 3.
@@ -89,18 +90,29 @@ Changing style or image does not change calculation methods, telemetry sources, 
 
 ## Sensor setup
 
-Discover sensors in ETHOS first. In **Configure widget → Sensor setup**, use **Suggest sensors** to fill empty fields or **Remap sensors** to review and replace existing links. You can also [recover matching sources](docs/Configuration.md#sensor-setup) from a per-model backup when the entire source list is empty.
+Discover sensors in ETHOS first. **Configure widget → Sensor setup** is the one place where you choose every telemetry sensor. **Suggest** fills empty fields, and **Remap** also replaces links after a new sensor discovery. Suggestions are saved only when you confirm. You can also [recover matching sources](docs/Configuration.md#recovering-sensor-links) from a per-model backup when the entire source list is empty.
+
+<table>
+<tr>
+<td><img src="docs/images/voltdeck-setup-sensors.png" alt="Sensor setup with the ESC sensors chosen" width="400"><br><b>Sensor setup</b></td>
+<td><img src="docs/images/voltdeck-setup-alert.png" alt="Alerts with battery reserve and RX voltage limit" width="400"><br><b>Alerts</b></td>
+</tr>
+</table>
+
+## Alerts
+
+All alerts are on in a new setup. VoltDeck sounds at your **Battery reserve**, normally 30%, and when the receiver voltage falls to **RX voltage limit**, normally 4.5 V. Set the voltage limit for your own receiver supply before flying. See [Alerts](docs/Configuration.md#3-alerts).
 
 ## Install VoltDeck
 
 **Before upgrading**, back up your ETHOS models and the complete `/scripts/` folder. New settings can be unreadable in earlier versions. See [backup and rollback](docs/Configuration.md#backup-and-rollback).
 
-Download [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) from the release assets. Use one of these installation methods.
+Download [VoltDeck-2026.12-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v3/VoltDeck-2026.12-v3.zip) from the release assets. Use one of these installation methods.
 
 - In **FrSky Suite → Lua library → Install Lua Scripts**, select the unopened ZIP and click **Install scripts**.
 - For manual installation, extract all six files into `/scripts/VoltDeck/`. Both `main.lua` and `deck.lua` are required.
 
-Restart ETHOS. Select **VoltDeck** in a full-screen widget area on first use. Check **2026.12-v2** at the top of **Configure widget**. Suite shows **26.12.2**. If the installed version still looks old, reopen **Lua library** and see [installation troubleshooting](docs/VoltDeck.md#installation).
+Restart ETHOS. Select **VoltDeck** in a full-screen widget area on first use. Check **2026.12-v3** at the top of **Configure widget**. Suite shows **26.12.3**. If the installed version still looks old, reopen **Lua library** and see [installation troubleshooting](docs/VoltDeck.md#installation).
 
 ## Pack sessions and last flight
 
@@ -153,7 +165,6 @@ firmware combinations.
 
 VoltDeck is available under [MIT](LICENSE). The example artwork has separate
 terms described in [NOTICE](NOTICE.md).
-
 
 ## Deck family
 

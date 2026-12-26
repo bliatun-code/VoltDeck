@@ -19,11 +19,11 @@
 
 Velg **Appearance > Display style = Deck / Digital** og deretter **Image source = Image file / Selected model / Hidden**. Bildene her bruker Image file. Selected model gir samme bildeflate med bildet som er valgt i ETHOS-modellen. Bare eksplisitt Hidden omfordeler plassen; en bildefeil gjør ikke det. Deck er standard. Bilde- og stilvalg endrer ingen kilde eller beregningsmetode.
 
-Deck viser gjenværende lading ved siden av den stående batterimåleren. Med **Hidden** vises også reservegrensen på 30 %. Digital viser effekt og strøm øverst. Når effekten allerede vises i hovedfeltet, kan raden nederst vise toppeffekt og skala.
+Deck viser gjenværende lading ved siden av den stående batterimåleren. Med **Hidden** vises også batterireserven, her 30 %. Digital viser effekt og strøm øverst. Når effekten allerede vises i hovedfeltet, kan raden nederst vise toppeffekt og skala.
 
 ## Valgene i programmet
 
-Åpne widgetmenyen og velg **Configure widget > Appearance**. **Display style** og **Image source** er separate valg. Kildevelgerne må settes til telemetrien som faktisk er oppdaget på egen radio; illustrasjonsdataene tilordner ingen sensorer automatisk.
+Åpne widgetmenyen og velg **Configure widget > Appearance**. **Display style** og **Image source** er separate valg. Velg sensorene som faktisk er oppdaget på egen radio, i **Sensor setup**; illustrasjonsdataene tilordner ingen sensorer automatisk.
 
 <table>
 <tr>
@@ -32,7 +32,7 @@ Deck viser gjenværende lading ved siden av den stående batterimåleren. Med **
 </tr>
 </table>
 
-Hovedbildene bruker **Lower deck > Show = RPM + W + cell**, **Meter style = Retro LCD**, **Custom source = ESC-temperatur**, **Custom label = ESC TEMP**, **Custom position = 3**, **Custom min/max = 0/150**, **Decimals (-1 auto) = 0**, **Remaining from = Consumed mAh**, **mAh display = Remaining** og **RPM value = Measured RPM**. **RPM scale = Manual**, **RPM max = 12000** og **Watt max = 1500**. Kjemi og kapasitet er oppgitt nedenfor. Med modellbilde/Digital bruker Custom én av de tre plassene; Deck + Hidden viser også cellefeltet. Custom min/max, Decimals, RPM scale, RPM max og Watt max ligger under **Advanced settings**.
+Hovedbildene bruker **Lower deck > Show = RPM + W + cell**, **Meter style = Retro LCD**, **Custom value = ESC-temperatur** i Sensor setup, **Custom label = ESC TEMP**, **Custom position = 3**, **Custom min/max = 0/150**, **Decimals (-1 auto) = 0**, **Remaining from = Consumed mAh**, **mAh display = Remaining** og **RPM value = Measured RPM**. **RPM scale = Manual**, **RPM max = 12000** og **Watt max = 1500**. Kjemi og kapasitet er oppgitt nedenfor. Med modellbilde/Digital bruker Custom én av de tre plassene; Deck + Hidden viser også cellefeltet. Custom min/max, Decimals, RPM scale, RPM max og Watt max ligger under **Advanced settings**.
 
 ## Modell, verdier og telemetri
 
@@ -259,7 +259,7 @@ På en ny modell velger du LiPo eller LiHV, kapasitet og antall celler. Velg spe
 
 ### Andre metoder
 
-Se på prosenttallet til høyre. **Consumed mAh** gir 81 %, **% sensor** melder 78 % og **Voltage estimate** gir 56 % under belastning. Feltet for gjenværende kapasitet viser 2680 mAh i alle tre bildene fordi det bruker samme forbruksteller.
+Se på prosenttallet til høyre. **Consumed mAh** gir 81 %, **Percent sensor** melder 78 % og **Voltage estimate** gir 56 % under belastning. Feltet for gjenværende kapasitet viser 2680 mAh i alle tre bildene fordi det bruker samme forbruksteller.
 
 <details>
 <summary>Consumed mAh</summary>
@@ -275,7 +275,7 @@ Se på prosenttallet til høyre. **Consumed mAh** gir 81 %, **% sensor** melder 
 
 ![Prosent fra sensor](images/native-voltdeck-battery-method-2.png)
 
-**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = % sensor** · **mAh display = Remaining** · **RPM value = Measured RPM**.
+**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Percent sensor** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -365,7 +365,7 @@ Strekene under modellbildet viser høyeste turtall (9 300 o/min) og effekt (872 
 
 ## Manglende data og varsling
 
-Ved telemetribortfall viser skjermen **NO PACK VOLTAGE** og streker i feltene som mangler data. De registrerte toppverdiene vises fortsatt. Det andre bildet viser **LOW BATTERY** ved 22 %, med 726 mAh igjen av 3300 mAh.
+Ved telemetribortfall viser skjermen **NO PACK VOLTAGE** og streker i feltene som mangler data. De registrerte toppverdiene vises fortsatt. Det andre bildet viser **LOW BATTERY** ved 22 %, med 726 mAh igjen av 3300 mAh. Det tredje viser **LOW RX VOLTAGE** når mottakeren får 4,4 V og grensen er 4,5 V.
 
 <details>
 <summary>Valgte kilder er utilgjengelige</summary>
@@ -385,10 +385,19 @@ Ved telemetribortfall viser skjermen **NO PACK VOLTAGE** og streker i feltene so
 
 </details>
 
+<details>
+<summary>Lav mottakerspenning</summary>
+
+![Lav mottakerspenning, 4,4 V](images/low-rx-voltage.png)
+
+**Display style = Deck** · **Image source = Image file** · **Lower deck > Show = RPM + Watts** · **Low RX voltage alert = ON** · **RX voltage limit = 4,5 V**.
+
+</details>
+
 ## Øvrige valg og kildeavhengigheter
 
 Dette galleriet dekker de ulike visningsvalgene; det er ikke alle kombinasjoner av egendefinerte farger, sensornavn og tallverdier. **Radio theme / Black / Custom**, egen aksentfarge og valgfri font kan tilpasses uavhengig. La Font file (**Advanced settings**) være tom for native ETHOS-fonter. Fullskjerm betyr hele LCD-flaten til radioen, også ved lavere oppløsning.
 
-Batteritypene er **Lipo / LiHV / Li-ion / LiFe**. RPM-skala kan være manuell eller følge motor-KV og batteriet; KV-estimat er merket og er ikke en måling. Egne metergrenser, rød sone, Custom-enhet/desimaler, RF-profiler, alarmer og flylogg er beskrevet i oppsettsguiden.
+**Chemistry** kan være **LiPo / LiHV / Li-ion / LiFe**. RPM-skala kan være manuell eller følge motor-KV og batteriet; KV-estimat er merket og er ikke en måling. Egne metergrenser, rød sone, Custom-enhet/desimaler, RF-profiler, alarmer og flylogg er beskrevet i oppsettsguiden.
 
 Grå felt beholder verdiene sine. En kilde kan fortsatt være nødvendig for beregning, alarm eller logg når et instrument er skjult. Manglende måling vises som ukjent, ikke null eller fullt. Behold ekte Synthetic preview-varsel og slå Preview av ved vanlig bruk. Se [oppsettsguiden](Konfigurasjon-norsk.md) for full feltreferanse og [NOTICE](../NOTICE.md) for modellbilder.

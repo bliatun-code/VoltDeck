@@ -4,9 +4,9 @@
 
 [Hjem](../README.md) | [Installasjon](../README.md#install-voltdeck) | [English](Configuration.md)
 
-Bruk [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip). Ta sikkerhetskopi først. Velg ZIP-filen i **FrSky Suite → Lua library → Install Lua Scripts** og trykk **Install scripts**. Ved manuell installasjon pakker du ut alle seks filene i `/scripts/VoltDeck/`. Både `main.lua` og `deck.lua` må være med.
+Bruk [VoltDeck-2026.12-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v3/VoltDeck-2026.12-v3.zip). Ta sikkerhetskopi først. Velg ZIP-filen i **FrSky Suite → Lua library → Install Lua Scripts** og trykk **Install scripts**. Ved manuell installasjon pakker du ut alle seks filene i `/scripts/VoltDeck/`. Både `main.lua` og `deck.lua` må være med.
 
-Start ETHOS på nytt. Velg VoltDeck i et felt som fyller hele skjermen. Kontroller **2026.12-v2** øverst i **Configure widget**. Suite viser **26.12.2**. Åpne **Lua library** på nytt hvis listen viser en eldre versjon. Viser widgeten fortsatt feil versjon etter omstart, fjern bare `/scripts/VoltDeck/main.luac` og start ETHOS på nytt.
+Start ETHOS på nytt. Velg VoltDeck i et felt som fyller hele skjermen. Kontroller **2026.12-v3** øverst i **Configure widget**. Suite viser **26.12.3**. Åpne **Lua library** på nytt hvis listen viser en eldre versjon. Viser widgeten fortsatt feil versjon etter omstart, fjern bare `/scripts/VoltDeck/main.luac` og start ETHOS på nytt.
 
 ## Sikkerhetskopi og tilbakeføring
 
@@ -17,8 +17,9 @@ Ta kopi av ETHOS-modellene og **hele** `/scripts/` før oppgradering. Ta med lø
 | Ferdig oppsett med en tidligere metode og vanlige startgrenser | VD8 |
 | Smart Fuel eller ufullstendig batterioppsett med vanlige startgrenser | VD9 |
 | Egne grenser for Smart warning eller Smart critical | VD10 |
+| Endret **Battery reserve** eller **RX voltage limit**, eller **Alert on estimate** eller **Low RX voltage alert** slått av | VD11 |
 
-VoltDeck leser VD5 til og med VD10. Novemberutgavene kan ikke lese VD9 eller VD10. Den eldre utgaven 2026.10-v10 kan heller ikke lese VD8. Kildefeltene i modellens VD4-format beholder rekkefølgen. Modellinnstillinger ligger i `vc3*.cfg`, kildekopier i `vs*.cfg` og flytellere i `.dat`.
+VoltDeck leser VD5 til og med VD11. Et uendret oppsett kan fortsatt leses av 2026.12-v2. Med VD11 viser 2026.12-v2 en feilmelding om innstillingene og lar filene ligge urørt. Novemberutgavene kan ikke lese VD9 eller nyere. Den eldre utgaven 2026.10-v10 kan heller ikke lese VD8. Kildefeltene i modellens VD4-format beholder rekkefølgen. Modellinnstillinger ligger i `vc3*.cfg`, kildekopier i `vs*.cfg` og flytellere i `.dat`.
 
 Ved tilbakeføring tar du først en egen kopi av dagens oppsett. Installer den eldre utgaven og gjenopprett modell og skript fra samme sikkerhetskopi før oppstart. Hvert a/b-par skal ha akkurat de samme filene som før, enten null, én eller to. En ekstra fil fra ny versjon kan sperre lesing i en eldre utgave. Bevar filene for andre modeller og de opprinnelige kontrollsummene.
 
@@ -31,8 +32,9 @@ Etter side- eller modellbytte kan første korte trykk velge widgeten og neste
 åpne menyen. Se [Widgetmenyen](#widgetmenyen) for Home-menyen, Diagnostics og RTN.
 
 Grå felt er inaktive for valgt metode eller visning. Lagrede verdier beholdes
-når du bytter tilbake. Kildevelgeren bruker ETHOS sin vanlige liste; kontroller
-både kildetype, enhet og navn.
+når du bytter tilbake. **Sensor setup** viser telemetrisensorene med riktig
+enhet. Brytere og gass bruker den vanlige kildelisten i ETHOS; kontroller både
+kildetype og navn.
 
 [Skjermbildene](images/README.md) er fra X20RS-EU-simulatoren med ETHOS 26.2.1. Målingene er eksempler. Bruk tabellene til å velge riktige sensorer for din modell.
 
@@ -51,26 +53,87 @@ Velg et fullskjermsfelt ved **Full screen required**. Widgeten prøver på nytt 
 
 ## Sensor setup
 
-Søk først etter sensorer i **ETHOS → Telemetry**. Trenger du en beregnet mAh-kilde, opprett **Consumption** fra pakkestrømmen der. På ETHOS 1.6.8 bruker du de vanlige kildefeltene fordi Sensor setup mangler.
-
-På ETHOS 26.2.1 kontrollerer **Configure widget → Sensor setup** aktive kilder når du åpner skjemaet. Meldingen viser manglende eller frakoblede kilder, gamle målinger og feil enhet. En måling eldre enn tre sekunder kan merkes som utdatert. Åpne skjemaet på nytt for en ny vurdering.
-
-![Sensor setup med Remap sensors](images/sensor-remap.png)
-
-- På ny modell bruker du **Suggest sensors**. Sjekk navn og enhet, velg mellom aktuelle treff og trykk **Apply... → Use suggestions**. En midlertidig frakoblet kilde beholder koblingen.
-- Etter nytt sensorsøk velger du **Remap sensors**. Se gjennom alle radene selv om det står null forslag. Velg **Keep**, **Remove link** eller en annen sensor. Flytt en sensor ved å fjerne koblingen på den gamle raden og velge den på den nye i samme operasjon. Du kan også bytte om to kilder.
-- Trykk **Apply...** og se over antall endringer. **Cancel** lar lagrede valg stå. **Clear** forkaster forslaget. Bekreft med **Apply changes** og se etter **Sensor links updated.** Batterimetoden beholdes.
-
-Kontroller brytere, gass, tidtakere og andre manuelle valg i egne felt. Bytte av batterikilde eller RPM-kilde i Smart Fuel utløser ny batterikontroll.
-
-### Velg blant sensorforslagene
-
-I dette eksemplet foreslår VoltDeck fire kilder og ber deg vurdere fem felt til. Når du velger to RF-kilder, blir det seks kilder å lagre. Felt du ikke bruker, kan stå tomme. Navn og antall treff avhenger av modellen din.
+Her velger du alle telemetrisensorene, én gang. Søk først etter sensorer i **ETHOS → Telemetry**. Trenger du en beregnet mAh-kilde, oppretter du **Consumption** fra pakkestrømmen der. Brytere, gass, metoder og grenser blir stående ved funksjonen de hører til.
 
 <table>
-<tr><td><img src="images/sensor-setup-menu.png" alt="Sensor setup under Advanced settings"><br><b>Åpne Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Fire kildeforslag og fem felt å vurdere"><br><b>Kontroller ESC-sensorene</b></td></tr>
-<tr><td><img src="images/sensor-setup-choices.png" alt="Valg for RF1 mellom RSSI og VFR på 2,4 GHz og 900 MHz"><br><b>Velg RF-kilder</b></td><td><img src="images/sensor-setup-confirm.png" alt="Spørsmål om å lagre seks valgte kilder"><br><b>Bekreft de seks valgene</b></td></tr>
+<tr><td><img src="images/voltdeck-setup-sensors.png" alt="Pakkespenning, strøm, forbruk, turtall og mottakerspenning i Sensor setup"><br><b>Batteri, motor og mottaker</b></td><td><img src="images/voltdeck-setup-sensors-more.png" alt="RF, valgfri verdi, flytimer og RF til loggen i Sensor setup"><br><b>RF, valgfri verdi og timer</b></td></tr>
 </table>
+
+I eksemplet måler ESC-en spenning, strøm, forbruk, turtall og temperatur for samme batteri. Velg sensorene som hører til din modell.
+
+| Felt, i menyrekkefølge | Måling og bruk |
+|---|---|
+| Pack voltage | Hele motorbatteriets spenning i **V**; **mV** omregnes til V. Brukes på hovedskjermen, til Watt, gjennomsnittlig cellevolt, spennings-/KV-estimat og batteriøkter. |
+| Current | Motorbatteriets strøm i **A**; **mA** omregnes til A. Brukes på hovedskjermen, til Watt, høyeste strøm i flyloggen og innledende batterikontroll. |
+| Consumed mAh | Akkumulert forbruk siden batteriet ble ladet, i **mAh**; **Ah** omregnes til mAh. Brukes av mAh-visning og forbruksbasert gjenværende kapasitet. Feltet er aktivt ved alle batterimetoder. |
+| Battery % | Gjenværende lading i **%**, fra 0 til 100. Aktivt bare med **Remaining from = Percent sensor**. |
+| RPM | Målt mekanisk turtall i rpm. Brukes av Smart Fuel, visning av målt turtall og flyloggen. Er feltet valgt, må turtallet være null under Smart Fuel-kontrollen. |
+| RX1 voltage | Første mottakerforsyning i **V** eller **mV**. Overvåkes også av **Low RX voltage alert**. |
+| RX2 voltage | Andre mottakerforsyning i **V** eller **mV**, dersom den finnes. Overvåkes av samme varsel. |
+| RF1 (RSSI / VFR) | RSSI i **dB**, eller VFR/signalkvalitet i **%**, på første RF-plass. |
+| RF2 (RSSI / VFR) | Det samme på andre RF-plass. |
+| TX voltage | Senderspenning i **V** eller **mV**. Tomt felt bruker radioens egen batterikilde. |
+| Custom value | En egnet tallkilde til [Lower deck](#5-lower-deck). Enheten kommer fra kilden. Velg **---** for å fjerne det ekstra feltet. |
+| Flight timer | En ETHOS-timer som gir sekunder. Denne timeren på hovedskjermen er uavhengig av flyloggens opptjente kvalifiseringstid. |
+| Log RF1 (Advanced settings) | Valgfri RSSI-kilde i **dB** eller VFR-kilde i **%** for den første flygrafen; tomt felt bruker **RF1**. Aktivt med logging på. |
+| Log RF2 (Advanced settings) | Samme for den andre flygrafen; tomt felt bruker **RF2**. |
+| All source types (Advanced settings) | Åpner den vanlige kildelisten for alle feltene, for eksempel for en Lua-kilde eller en analog inngang. Gjelder når Configure åpnes på nytt. |
+
+En sensor du velger selv, lagres med en gang. Velg **---** for å fjerne en kobling. Grå felt hører til en annen metode og beholder sensoren. Bytte av batterikilde eller RPM-kilde i Smart Fuel utløser ny batterikontroll.
+
+På ETHOS 1.6.8 har siden vanlige kildefelt. Velg hver sensor selv. **Suggest** og **Remap** krever ETHOS 26.2.
+
+### Kontroller sensorene i bruk
+
+Linjen under **Find sensors** kontrollerer koblingene som er i bruk når skjemaet åpnes. **Check 2 | RX1 voltage - missing** betyr at to felt må sjekkes, og navngir det første. **No missing sensors.** betyr at ingenting ble funnet.
+
+| Melding | Hva du gjør |
+| --- | --- |
+| missing | Et felt i bruk mangler sensor. Velg en. |
+| unavailable | Sensoren står ikke lenger i ETHOS-listen, og feltet viser **---**. Velg på nytt eller bruk **Remap**. |
+| offline / stale | Sensoren sender ikke, eller målingen er eldre enn tre sekunder. Slå på modellen og åpne skjemaet på nytt. |
+| wrong unit / telemetry required | Kilden passer ikke til feltet eller batterimetoden. Velg en annen sensor. |
+
+### Suggest på en ny modell
+
+**Suggest** fyller tomme felt. En sensor som fortsatt står i ETHOS-listen, blir aldri byttet ut, selv om den er frakoblet. I eksemplet foreslår VoltDeck fem sensorer. Flere sensorer passer til **RF1**, så den velger du selv. Navn og antall treff avhenger av modellen din, og felt du ikke bruker, kan stå tomme.
+
+<table>
+<tr><td><img src="images/sensor-setup-menu.png" alt="Sensor setup under Advanced settings"><br><b>1. Åpne Sensor setup</b></td><td><img src="images/sensor-setup-scan.png" alt="Fem sensorer foreslått, RF1 må velges"><br><b>2. Trykk Suggest og kontroller navnene</b></td></tr>
+<tr><td><img src="images/sensor-setup-choices.png" alt="Valg for RF1 mellom RSSI og VFR på 2,4 GHz og 900 MHz"><br><b>3. Velg RF1. Den lagres med en gang</b></td><td><img src="images/sensor-setup-confirm.png" alt="Spørsmål om å lagre fem foreslåtte sensorer"><br><b>4. Apply... → Use suggestions</b></td></tr>
+</table>
+
+Forslagene vises i feltene med en gang, men **lagres ikke før du bekrefter**. Er et treff feil, velger du en annen sensor i feltet først. **Clear** fjerner forslagene. Se etter **Suggestions saved.**
+
+### Remap etter nytt sensorsøk
+
+**Remap** ser også på eksisterende koblinger. Slå på modellen først. Sensorer som er borte, blir erstattet, og to sensorer kan bytte plass i samme operasjon.
+
+![Remap med to erstatninger som venter på Apply](images/sensor-remap.png)
+
+Her er to gamle sensorer borte, og **Remap** har funnet erstatningene. Kontroller navnene, velg **Apply...** og se over antallet. **Apply changes** lagrer, og **Cancel** lar de lagrede valgene stå. Se etter **Sensor links updated.** Batterimetoden beholdes.
+
+Kontroller brytere og gass for seg etter et nytt sensorsøk.
+
+### Enheter og manglende målinger
+
+Bruk helst sensorer med riktig ETHOS-enhet. Med **All source types** må rå
+tallkilder for spenning, strøm, forbruk og RPM allerede gi henholdsvis V, A,
+mAh og rpm; enhetsteksten skalerer ikke verdien. For **Battery %** må en rå kilde ha eksplisitt
+`%`-enhetstekst og gyldig verdi fra 0 til 100.
+RF-kilder må ha ETHOS-enheten dB eller %; enhetstekst på en rå kilde er ikke nok.
+Den innledende batterikontrollen krever faktiske ETHOS-enheter V/mV og A/mA.
+Råkilder for spenning og strøm kan fortsatt brukes til vanlig visning, men kan
+ikke godkjenne gjenværende lading fra **Consumed mAh**.
+
+Manglende eller avviste målinger vises som **--**. Det betyr ikke null forbruk
+eller fullt batteri. En inaktiv valgt RF-kilde beholder navn og enhet; andre
+RF-enheter avvises. Radioens batteri og timer kan fortsatt være tilgjengelige
+når modelltelemetrien er borte.
+
+![Manglende modelltelemetri](images/native-voltdeck-missing-telemetry.png)
+
+Smart Fuel krever ferske telemetrikilder med enhetene V eller mV, A eller mA og mAh eller Ah. Verdiens alder må være høyst tre sekunder.
 
 ### Gjenopprett kildevalg
 
@@ -95,7 +158,7 @@ Med én VoltDeck-widget på modellen lagres kildevalg vekselvis i to filer under
 | Image source | **Selected model** gjenbruker modellbildet; **Image file** velger et separat bilde; **Hidden** skjuler det. |
 | Image file | Aktivt med **Image file**. Velg bilde fra `/bitmaps/models`. |
 
-**Deck** er standard og viser vertikal batterimåler, stor prosentverdi og kontrollstatus. Med **Hidden** får du også reservegrensen på 30 %. **Digital** viser effekt og strøm øverst. Når effekten allerede vises der, kan den nedre raden vise toppeffekt og skala. Lagret stil beholdes.
+**Deck** er standard og viser vertikal batterimåler, stor prosentverdi og kontrollstatus. Med **Hidden** vises også batterireserven du har valgt. **Digital** viser effekt og strøm øverst. Når effekten allerede vises der, kan den nedre raden vise toppeffekt og skala. Lagret stil beholdes.
 
 Velg **Background → Custom** og sett **Background color**. Bruk en farge som gjør det lett å skille grønne, gule og røde verdier fra bakgrunnen. På lys bakgrunn blir batterirammen, polen og strekene for toppverdiene mørke. Digital viser batterinivået liggende.
 
@@ -126,13 +189,13 @@ se [NOTICE](../NOTICE.md) for bruksvilkår.
 
 ![Batteriinnstillinger](images/voltdeck-setup-battery.png)
 
-Velg **Battery type**, **Capacity** og **Cells** ved første oppsett. Feltene er tomme fra start. VoltDeck viser **SET UP BATTERY** til du har valgt alle tre. Eksisterende modeller beholder batterivalgene.
+Velg **Chemistry**, **Capacity** og **Cells** ved første oppsett. Feltene er tomme fra start. VoltDeck viser **SET UP BATTERY** til du har valgt alle tre. Eksisterende modeller beholder batterivalgene.
 
 | Felt | Hva du velger |
 | --- | --- |
-| Remaining from | **Smart Fuel** er standard. **Consumed mAh** trekker kontrollert forbruk fra kapasiteten. **% sensor** følger kilden for gjenværende prosent. **Voltage estimate** følger pakkespenningen og påvirkes av belastning. |
+| Remaining from | **Smart Fuel** er standard. **Consumed mAh** trekker kontrollert forbruk fra kapasiteten. **Percent sensor** følger kilden for gjenværende prosent. **Voltage estimate** følger pakkespenningen og påvirkes av belastning. |
 | Idle current floor (Advanced settings) | Gjelder Smart Fuel og Consumed mAh. Standard 0,30 A, justerbar til 1,50 A i trinn på 0,10 A. Endring starter en ny kontroll. |
-| Battery type | Velg batteritypen du bruker. Smart Fuel støtter **Lipo** og **LiHV**. Velg en annen metode for Li-ion eller LiFe. |
+| Chemistry | Velg batteritypen du bruker. Smart Fuel støtter **LiPo** og **LiHV**. Velg en annen metode for Li-ion eller LiFe. |
 | Capacity | Batteriets nominelle kapasitet i mAh. |
 | Cells | Antall celler i serie, fra 1S til 16S. |
 | mAh display | **Consumed** viser sensorens forbruk. **Remaining** viser anslaget fra Smart Fuel eller, for andre metoder, kapasitet minus kontrollert forbruk. |
@@ -144,7 +207,7 @@ Velg **Battery type**, **Capacity** og **Cells** ved første oppsett. Feltene er
 | --- | --- |
 | ![Batterimetode](images/voltdeck-setup-battery-method.png) | ![Startgrenser under Advanced settings](images/voltdeck-setup-smart-limits.png) |
 
-Velg **Pack voltage**, **Current** og **Consumed mAh** fra samme batteri. Bruk telemetrisensorer med riktige enheter. Under **Flight log** velger du den faktiske **Arm switch** for manuell godkjenning, også når logging er av.
+Velg **Pack voltage**, **Current** og **Consumed mAh** fra samme batteri i [Sensor setup](#sensor-setup). Under **Flight log** velger du den faktiske **Arm switch** for manuell godkjenning, også når logging er av.
 
 1. Avvæpn og stopp motoren. Hvis feltene er i bruk, må **Airborne gate** være av, gass være høyst 5 % og målt turtall være null. Kontroller kilder som skjermen melder at mangler.
 2. Vent på at **CHECKING PACK** teller ned ti sekunder med lav strøm og stabil spenning. Hele pakken kan variere inntil 0,20 V. [Grensen for hvilestrøm](#kontroll-før-gjenværende-lading-vises) er den samme som for Consumed mAh. **HIGH CURRENT** eller **VOLT UNSTABLE** starter kontrollen på nytt.
@@ -167,7 +230,7 @@ Et LiPo-batteri på 3300 mAh ved 3,863 V per celle gir et spenningsanslag på 60
 | 50–69 % | Gult **ACCEPT PACK** og ett pip omtrent hvert femte sekund. Kontroller batteriet. Velg **Accept battery... → Confirm** med motoren avvæpnet og i ro. Indikatoren blir grønn og startpipet stopper. Anslaget beholdes. |
 | Under 50 % | Rødt **LOW START** med gjentatt dobbeltpip. Godkjenning er sperret. |
 
-Startvarslene gjelder ved oppstartene angitt over. Vanlig forbruk ned gjennom en startgrense utløser dem ikke. Et gult batteri som siden har falt under kritisk grense, kan ikke godkjennes. Rød reservevisning ved 30 % eller mindre har forrang. For å høre reservevarselet med Smart Fuel må du slå på både **Battery alert** og **Alert on estimate**.
+Startvarslene gjelder ved oppstartene angitt over. Vanlig forbruk ned gjennom en startgrense utløser dem ikke. Et gult batteri som siden har falt under kritisk grense, kan ikke godkjennes. Din **Battery reserve**, normalt 30 %, har forrang. Lyden krever både **Low battery alert** og **Alert on estimate**, som er på som standard. Se [Alerts](#3-alerts).
 
 ### Ved telemetribortfall
 
@@ -179,7 +242,7 @@ Startvarslene gjelder ved oppstartene angitt over. Vanlig forbruk ned gjennom en
 
 Med **Consumed mAh** og et kontrollert batteri på 2500 mAh gir 650 mAh forbrukt 1850 mAh igjen, altså 74 %. Nullstill sensoren ved nytt eller oppladet batteri. VoltDeck nullstiller aldri sensoren.
 
-Med **% sensor** eller **Voltage estimate** trenger du fortsatt en forbrukssensor for **mAh display → Remaining**. Faller telleren, kontroller batteriet før du bruker **Accept battery...**. Det krever en gyldig ARM-kilde som står AV, gyldig mAh-avlesning og målt spenning hvis en pakkespenningskilde er valgt. Hovedprosenten følger fortsatt valgt metode.
+Med **Percent sensor** eller **Voltage estimate** trenger du fortsatt en forbrukssensor for **mAh display → Remaining**. Faller telleren, kontroller batteriet før du bruker **Accept battery...**. Det krever en gyldig ARM-kilde som står AV, gyldig mAh-avlesning og målt spenning hvis en pakkespenningskilde er valgt. Hovedprosenten følger fortsatt valgt metode.
 
 Hvis ESC-en starter på **0 mAh** hver gang modellen slås på, mangler avlesningen
 forbruket fra tidligere turer med samme batteri. Ved flere turer uten lading
@@ -251,14 +314,14 @@ aktuell spenning eller forbruk viser fortsatt ukjent lading.
 Dette er en plausibilitetskontroll ved stabil, lav belastning, ikke en måling
 av lading etter full hvile. De separate referansene bruker [STs OCV-tabeller
 for 4,20 V og 4,35 V](https://github.com/st-sw/STC3115GenericDriver/blob/master/Docs/Config/STC3115%20OCV%20curve%20-%20default%20register%20values.pdf)
-for henholdsvis Lipo/Li-ion og LiHV. Temperatur, alder, selve batteriet og
+for henholdsvis LiPo/Li-ion og LiHV. Temperatur, alder, selve batteriet og
 gjenværende belastning påvirker resultatet. Visningen **Voltage estimate**
-beholder sin eksisterende skala, også **3,57 V = 30%** for Lipo; den er ikke
+beholder sin eksisterende skala, også **3,57 V = 30%** for LiPo; den er ikke
 referansen for denne kontrollen.
 
 **CHECK CELLS/TYPE** betyr at høyeste spenning i kontrollen overstiger full
 cellevolt for valgt batteritype med mer enn 0,15 V/celle. Rett
-**Cells**, **Battery type** eller spenningskilden; varselet kan ikke godtas bort
+**Cells**, **Chemistry** eller spenningskilden; varselet kan ikke godtas bort
 med tellermenyen. Totalspenningen kan ikke fastslå riktig celletall.
 
 Kontroller batteriet og sensoren før du godtar en teller. **Ikke godta 0 mAh på
@@ -286,67 +349,45 @@ En bestått kontroll garanterer ikke en bestemt reserve ved landing.
 </tr>
 </table>
 
-### Alerts i Battery
+## 3. Alerts
 
-![Batterivarsling](images/voltdeck-setup-alert.png)
+Alle varsler er på i et nytt oppsett. En oppgradering lar et varsel du har slått av, være av. **Alert on estimate** slås på én gang i eldre oppsett.
 
-| Felt | Funksjon |
+<table>
+<tr><td><img src="images/voltdeck-setup-alert.png" alt="Varsel om lavt batteri, batterireserve og varsel om lav mottakerspenning"><br><b>Alerts</b></td><td><img src="images/voltdeck-setup-alert-more.png" alt="Tid mellom varsler, lydmappe og batterilyd"><br><b>Lydvalg under Advanced settings</b></td></tr>
+</table>
+
+| Felt | Hva det gjør |
 |---|---|
-| Battery alert | Slår på widgetens batterilyd ved **30% eller lavere**. |
-| Alert on estimate (Advanced settings) | Aktiverer lyd ved 30 % eller lavere med Smart Fuel eller Voltage estimate når Battery alert er på. Standard er av. Smart Fuel har egne startpip. |
-| Repeat (Advanced settings) | Minstetid mellom varsler, i sekunder. Aktivt når varsling er på. |
-| Audio folder (Advanced settings) | Mappe for lydvelgeren, normalt `/audio`. Aktivt når varsling er på. Endre mappen og åpne konfigurasjonen på nytt før du velger fil. |
-| Alert WAV (Advanced settings) | Aktivt når varsling er på. Velg PCM WAV: **32 kHz, mono, 16-bit**. Manglende eller ugyldig fil gir en tone. |
+| Low battery alert | Lyd ved **Battery reserve** eller lavere. Slår du det av, forsvinner bare lyden. Farger og **LOW BATTERY** vises fortsatt. |
+| Alert on estimate | Bruk også lyden når ladenivået kommer fra Smart Fuel eller Voltage estimate. Et spenningsestimat må være lavt i fem sekunder først. Smart Fuel har egne startpip. |
+| Battery reserve | 1–90 %, normalt 30 %. Styrer også [batterifargene](#batterifarger): rødt ved reserven, oransje opptil 5 og gult opptil 10 prosentpoeng over. |
+| Low RX voltage alert | To korte pip og **LOW RX VOLTAGE** etter to sekunder ved grensen eller lavere. Varselet følger **RX1 voltage** og **RX2 voltage**. Slår du det av, forsvinner både lyd og tekst. |
+| RX voltage limit | 3,0–10,0 V, normalt 4,5 V for 5 V-forsyning. Tilpass den til mottakerstrømmen. |
+| Repeat interval (Advanced settings) | Korteste tid mellom varsler, i sekunder. |
+| Audio folder (Advanced settings) | Mappe for lydvelgeren, normalt `/audio`. Endre mappen og åpne konfigurasjonen på nytt før du velger fil. |
+| Battery WAV (Advanced settings) | Egen lyd for batterivarselet. Velg PCM WAV: **32 kHz, mono, 16-bit**. Manglende eller ugyldig fil gir en tone. |
+
+### Velg RX voltage limit
+
+| Mottakerstrøm | Utgangspunkt |
+| --- | --- |
+| 5 V BEC eller 4-cellers NiMH | 4,5 V |
+| 5-cellers NiMH | 5,6 V |
+| 2S LiFe, Li-ion eller LiPo rett inn | Følg nedre grense fra batteriprodusenten. Den ligger godt over 4,5 V. |
+| 1S-forsyning | Omtrent 3,5 V |
+
+En levende måling på 0 V regnes som lav. En mistet sensor viser streker og gir ikke dette varselet. Er en koblet forsyning ikke montert, tømmer du feltet i **Sensor setup**.
+
+![Mottakerspenning på 4,4 V med LOW RX VOLTAGE](images/low-rx-voltage.png)
 
 Neste varsel venter til valgt lyd er ferdig. Kort tilbakekomst eller manglende
 avlesninger starter ikke venteintervallet på nytt. Preview spiller ikke varsler.
 Disse valgene endrer ikke ETHOS sine egne telemetrialarmer.
 
-## 3. Telemetry
+## 4. RF limits
 
-![Telemetrikilder](images/voltdeck-setup-telemetry.png)
-
-I simulatoren hører **SFPack**, **SFCurr** og **SFUsed** til samme batteri. Velg kildene for spenning, strøm og forbruk på din modell.
-
-![Resterende telemetrikilder](images/voltdeck-setup-telemetry-more.png)
-
-Velg målekilder fra **Telemetry**, og en ETHOS-timer til **Flight timer**.
-Liknende sensornavn kan ha forskjellige enheter.
-
-| Felt, i menyrekkefølge | Måling og bruk |
-|---|---|
-| Pack voltage | Hele motorbatteriets spenning i **V**; **mV** omregnes til V. Brukes på hovedskjermen, til Watt, gjennomsnittlig cellevolt, spennings-/KV-estimat og batteriøkter. |
-| Current | Motorbatteriets strøm i **A**; **mA** omregnes til A. Brukes på hovedskjermen, til Watt, høyeste strøm i flyloggen og innledende batterikontroll. |
-| Consumed mAh | Akkumulert forbruk siden batteriet ble ladet, i **mAh**; **Ah** omregnes til mAh. Brukes av mAh-visning og forbruksbasert gjenværende kapasitet. Feltet er aktivt ved alle batterimetoder. |
-| RF1 source | RSSI i **dB**, eller VFR/signalkvalitet i **%**, på første RF-plass. |
-| RF2 source | RSSI i **dB**, eller VFR/signalkvalitet i **%**, på andre RF-plass. |
-| Rx1 voltage | Første mottakerbatteris spenning i **V** eller **mV**. |
-| Rx2 voltage | Andre mottakerbatteris spenning i **V** eller **mV**, dersom det finnes. |
-| Tx voltage | Senderspenning i **V** eller **mV**. Tomt felt bruker radioens egen batterikilde. |
-| Flight timer | En ETHOS-timer som gir sekunder. Denne timeren på hovedskjermen er uavhengig av flyloggens opptjente kvalifiseringstid. |
-| Battery % source | Gjenværende lading i **%**, fra 0 til 100. Aktivt bare med **Remaining from = % sensor**. |
-
-Bruk helst kilder med riktig ETHOS-enhet. Rå tallkilder for spenning, strøm,
-forbruk og RPM må allerede gi henholdsvis V, A, mAh og rpm; enhetsteksten
-skalerer ikke verdien. For **Battery % source** må en rå kilde ha eksplisitt
-`%`-enhetstekst og gyldig verdi fra 0 til 100.
-RF-kilder må ha ETHOS-enheten dB eller %; enhetstekst på en rå kilde er ikke nok.
-Den innledende batterikontrollen krever faktiske ETHOS-enheter V/mV og A/mA.
-Råkilder for spenning og strøm kan fortsatt brukes til vanlig visning, men kan
-ikke godkjenne gjenværende lading fra **Consumed mAh**.
-
-Manglende eller avviste målinger vises som **--**. Det betyr ikke null forbruk
-eller fullt batteri. En inaktiv valgt RF-kilde beholder navn og enhet; andre
-RF-enheter avvises. Radioens batteri og timer kan fortsatt være tilgjengelige
-når modelltelemetrien er borte.
-
-![Manglende modelltelemetri](images/native-voltdeck-missing-telemetry.png)
-
-Smart Fuel krever ferske telemetrikilder med enhetene V eller mV, A eller mA og mAh eller Ah. Verdiens alder må være høyst tre sekunder.
-
-## 4. RF signals
-
-Alle feltene i denne delen ligger under **Advanced settings**. Når bryteren er av, beholder RF-profiler, skala og grenser de lagrede verdiene.
+**RF1** og **RF2** velges i [Sensor setup](#sensor-setup). Alle feltene i denne delen ligger under **Advanced settings**. Når bryteren er av, beholder RF-profiler, skala og grenser de lagrede verdiene.
 
 ![RF-profiler](images/voltdeck-setup-rf.png)
 
@@ -387,10 +428,9 @@ Dette er visuelle grenser. De setter ikke radioens alarmer;
 
 | Felt | Funksjon |
 |---|---|
-| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** eller **Hidden**. En valgt Custom-kilde vises sammen med de andre verdiene. |
+| Show | **Only Custom**, **RPM**, **Watts**, **Cell volts**, **Voltage estimate**, **RPM + Watts**, **RPM + W + cell** eller **Hidden**. En valgt **Custom value** vises sammen med de andre verdiene. |
 | Meter style | **Numeric** viser tallene. **Retro LCD** legger til liggende søyler på Deck og segmenterte målere på Digital. Valget er inaktivt når **Show** står på **Hidden**. |
-| Custom source | En egnet tallkilde, tilgjengelig når Show ikke er **Hidden**. Enheten kommer fra kilden. Velg **---** for å fjerne det ekstra feltet. |
-| Custom position | Velg **1**, **2** eller **3** regnet fra venstre på Deck og ovenfra på Digital. Velger du en plass etter siste felt, vises Custom sist. |
+| Custom position | Aktivt når **Custom value** er valgt i [Sensor setup](#sensor-setup). Velg **1**, **2** eller **3** regnet fra venstre på Deck og ovenfra på Digital. Velger du en plass etter siste felt, vises Custom sist. |
 | Custom label | Aktivt når Custom er med i visningen. Tomt felt bruker kildenavnet. |
 | Custom min (Advanced settings) | Målerens nedre grense; aktivt når Custom er med i **Retro LCD**. |
 | Custom max (Advanced settings) | Målerens øvre grense; aktivt når Custom er med i **Retro LCD**. Må overstige minimum. |
@@ -405,7 +445,7 @@ kan vises samtidig som hovedbatteriets prosent beregnes fra forbruk.
 
 ### Eksempel: turtall, effekt og ESC-temperatur
 
-Sett **Show = RPM + Watts** og velg temperatursensoren i ESC-en som **Custom source**. Eksemplet bruker **Custom position = 3** og skalaen 0–150 °C. Grensene styrer bare målerskalaen. Velg **Only Custom** for å vise denne kilden alene.
+Sett **Show = RPM + Watts** og velg temperatursensoren i ESC-en som **Custom value** i Sensor setup. Eksemplet bruker **Custom position = 3** og skalaen 0–150 °C. Grensene styrer bare målerskalaen. Velg **Only Custom** for å vise denne kilden alene.
 
 | Custom position | Første felt | Andre felt | Tredje felt |
 |---|---|---|---|
@@ -423,40 +463,42 @@ Deck med bilde og Digital har plass til tre felt. Med **RPM + W + cell** erstatt
 
 **Cell volts** har en fast skala for valgt batteritype. Tallet og måleren følger gjennomsnittlig cellespenning. De blir røde ved og under nedre grense og over øvre grense.
 
-| Battery type | Målerskala, V/celle | Nedre rødgrense, V/celle | Øvre grense, V/celle |
+| Chemistry | Målerskala, V/celle | Nedre rødgrense, V/celle | Øvre grense, V/celle |
 |---|---|---|---|
-| Lipo | 3,27–4,20 | 3,57 | 4,20 |
+| LiPo | 3,27–4,20 | 3,57 | 4,20 |
 | LiHV | 3,37–4,35 | 3,685 | 4,35 |
 | Li-ion | 2,97–4,20 | 3,36 | 4,20 |
 | LiFe | 2,77–3,65 | 3,055 | 3,65 |
 
-For Lipo er celleverdien oransje over 3,57 til og med 3,615 V, gul over 3,615
+For LiPo er celleverdien oransje over 3,57 til og med 3,615 V, gul over 3,615
 til og med 3,66 V, og grønn over 3,66 til og med 4,20 V. Andre typer bruker de
 samme 30/35/40%-grensene i sitt eksisterende lineære spenningsestimat.
+Disse grensene følger ikke **Battery reserve**.
 Hovedbatteriets prosent følger valgt beregningsmetode og avrundes til heltall;
 fargen kan derfor avvike fra celleverdien nær en grense.
 Cellefargen følger uavrundet spenning: en vist verdi på 4,20 V kan ligge litt
 over 4,20 V og derfor være rød.
 
 Dette er omtrentlige visningsgrenser, ikke en måling av faktisk lading.
-Lipo-estimatet beholder **3,57 V = 30%**; belastning og spenningsrestitusjon
+LiPo-estimatet beholder **3,57 V = 30%**; belastning og spenningsrestitusjon
 påvirker målingen. LiHV har **4,35 V** som øvre grense, i samsvar med
 [Tattus LiHV-veiledning](https://www.genstattu.com/content/instock/LiHv-Manual.pdf).
 Følg alltid batteriprodusentens merkede grenser, også for LiFe.
 Gjennomsnittet som vises kan ikke fastslå om hver enkeltcelle er innenfor
 sine grenser.
 
-![Lipo-cellevolt ved nedre rødgrense](images/cell-voltage-lipo-low.png)
+![LiPo-cellevolt ved nedre rødgrense](images/cell-voltage-lipo-low.png)
 
 ![LiHV-cellevolt ved fulladet grense](images/cell-voltage-lihv-full.png)
 
 ## 6. Motor / RPM
 
+RPM-sensoren velges i [Sensor setup](#sensor-setup).
+
 ![Motor- og RPM-innstillinger](images/voltdeck-setup-rpm.png)
 
 | Felt | Funksjon |
 |---|---|
-| RPM source | Målt mekanisk turtall i rpm. Aktiv ved Smart Fuel, visning av målt turtall eller logging. Motoren må vise null ved Smart Fuel-kontrollen hvis du velger denne kilden. |
 | RPM value | **Measured RPM** eller **KV x volts (est.)**. Aktivt når nedre visning inkluderer RPM. |
 | Motor KV | Motorens KV i rpm/V. Brukes av KV-estimat, **Full-pack KV**-skala og flyloggens KV-potensial. Logging holder feltet aktivt også uten RPM nederst. |
 | Estimate factor (Advanced settings) | 10–100%, aktivt ved KV-estimert RPM-visning. Standard 100% viser friløpspotensial; velg en lavere faktor bare ut fra målinger av eget motor-/propelloppsett. |
@@ -474,25 +516,25 @@ korreksjonen.
 
 ![Flytelling og tidsgrenser for økten](images/voltdeck-setup-flight-more.png)
 
-![RF-grafer, tellernullstilling og Preview](images/voltdeck-setup-flight-end.png)
+![Automatisk loggvisning, nullstilling av flyteller og Preview](images/voltdeck-setup-flight-end.png)
 
 | Felt, i menyrekkefølge | Funksjon |
 |---|---|
 | Enable log | Slår på kvalifisering og modellspesifikk flytelling. |
-| Arm switch | Faktisk armeringsbryter eller logisk betingelse. Kreves ved logging. Må være av for manuell godkjenning med Smart Fuel, % sensor eller Voltage estimate. Valgt bryter må også være av ved oppstartskontroll med Smart Fuel. Consumed mAh kan kontrolleres uten ARM. |
+| Arm switch | Faktisk armeringsbryter eller logisk betingelse. Kreves ved logging. Må være av for manuell godkjenning med Smart Fuel, Percent sensor eller Voltage estimate. Valgt bryter må også være av ved oppstartskontroll med Smart Fuel. Consumed mAh kan kontrolleres uten ARM. |
 | Throttle source | Faktisk gasskontroll/-kanal. Aktivt for diagnostikk også med logging av. |
 | Airborne gate | Valgfri. PÅ tillater opptjening av flytid. La feltet stå på **---** hvis du ikke bruker det. **Always on** tillater logging, men sperrer startkontrollen i Smart Fuel fordi en valgt bryter må stå AV under kontrollen. |
 | Throttle low (raw) (Advanced settings) | Råverdi ved null gass, vist i **Flight diagnostics**. Standard -1024. |
 | Throttle high (raw) (Advanced settings) | Råverdi ved full gass. Standard 1024; må overstige nedre endepunkt. Begge endepunktene er aktive for diagnostikk. |
 | Flight minimum (Advanced settings) | Minst opptjent kvalifiseringstid; standard 60 s. Aktivt med logging på. |
 | Throttle gate (Advanced settings) | Normalisert gassgrense; standard 50%. Aktivt med logging på. |
-| High throttle (Advanced settings) | Opptjent tid ved/over gassgrensen; standard 5 s. Aktivt med logging på. |
+| High throttle time (Advanced settings) | Opptjent tid ved/over gassgrensen; standard 5 s. Aktivt med logging på. |
 | Pack loss delay (Advanced settings) | Sammenhengende bortfall av gyldig, positiv **Pack voltage** før økten avsluttes; standard 10 s, område 3–120 s. Alltid aktivt fordi det også krever ny batterikontroll og tillater ny forbruksavlesning etter batteribortfall. |
 | Auto-open log | Åpner loggen etter en kvalifisert økt. Aktivt med logging på; standard Av. |
 | Extra log delay (Advanced settings) | Ekstra ventetid etter **Pack loss delay**; standard 5 s, område 0–120 s. Aktivt når logging og automatisk åpning er på. |
-| RF graph 1 (Advanced settings) | Valgfri RSSI-kilde i **dB** eller VFR-kilde i **%** for graf 1; tomt felt bruker **RF1 source**. Aktivt med logging på. |
-| RF graph 2 (Advanced settings) | Samme for graf 2; tomt felt bruker **RF2 source**. Aktivt med logging på. |
-| Reset counter | Aktivt med logging på. **Reset...** åpner bekreftelse. Dearm og koble fra batteriet lenge nok til at økten avsluttes først. Bekreftelse nullstiller modellens teller og fjerner beholdt logg. |
+| Reset flight count | Aktivt med logging på. **Reset...** åpner bekreftelse. Dearm og koble fra batteriet lenge nok til at økten avsluttes først. Bekreftelse nullstiller modellens teller og fjerner beholdt logg. |
+
+Grafene bruker **RF1** og **RF2** hvis du ikke velger **Log RF1** eller **Log RF2** i [Sensor setup](#sensor-setup).
 
 Les gassendepunktene i **Flight diagnostics**, ikke bare prosentene i
 kanalmonitoren. Kilder kan bruke -1024/+1024, -100/+100 eller 0/100.
@@ -553,7 +595,7 @@ Her er gassen på 75 %. Kravet om fem sekunder over gassgrensen er oppfylt, men 
 
 ## 8. Preview
 
-**Preview** gir eksempelverdier for å se på utformingen. Det teller ikke flyginger,
+**Synthetic preview** gir eksempelverdier for å se på utformingen. Det teller ikke flyginger,
 spiller ikke varsler og endrer ikke reelle forbrukssperrer eller maksimumsverdier.
 Slå det av før kontroll av modelltelemetri eller godkjenning av forbruksteller.
 
@@ -617,7 +659,7 @@ Eksemplet bruker **RPM / Retro LCD**, **RPM value = KV x volts (est.)**, **Motor
 
 ### Batterifarger
 
-Tabellen viser ordinære farger. [Smart Fuel](#smart-fuel) har egne startfarger. Den røde reservegrensen på 30 % gjelder fortsatt.
+Tabellen viser ordinære farger når **Battery reserve** står på 30 %. En høyere eller lavere reserve flytter alle grensene like mye. [Smart Fuel](#smart-fuel) har egne startfarger. Den røde reservegrensen gjelder fortsatt.
 
 | Gjenværende lading | Farge |
 |---|---|
@@ -639,7 +681,7 @@ Tabellen viser ordinære farger. [Smart Fuel](#smart-fuel) har egne startfarger.
 
 ![Flylogg med VFR-grafer](images/flight-log-vfr.png)
 
-Hovedskjermens **RF1/RF2 source** kan vise RSSI i dB, mens **RF graph 1/2**
+**RF1/RF2** på hovedskjermen kan vise RSSI i dB, mens **Log RF1/RF2**
 viser VFR i %. Dette er ulike målinger. Velg grafkilder før flyging;
 hver økt beholder kildene, navnene og enhetene fra starten.
 Visuelle profiler kan fortsatt justeres. Manglende data gir brudd i kurven;
@@ -665,6 +707,6 @@ maksimal strøm/Watt, pakkespenning lav/høy og modellens flyteller.
 | ![Forrige logg mens neste kvalifiseres](images/flight-next-qualifying.png) | ![Ny kvalifisert flyging](images/flight-next-qualified.png) |
 | Forrige logg beholdes; telleren er fortsatt 3. | Telleren blir 4; ny logg erstatter den gamle. |
 
-Kontroller kilder, kapasitet, celletall, forbruksreset, lyd og kontrollvilkår
-for modellen før flyging. Ta sikkerhetskopi av modell og SD-kortinnstillinger,
+Kontroller kilder, kapasitet, celletall, forbruksreset, varselgrenser, lyd og
+kontrollvilkår for modellen før flyging. Ta sikkerhetskopi av modell og SD-kortinnstillinger,
 og behold radioens egne alarmer og failsafe.

@@ -7,8 +7,9 @@
 - Full-screen dashboard with radio-theme, black or custom background.
 - Active model name and optional reuse of the selected model image.
 - Pack voltage, current, consumed or remaining mAh, and remaining percent.
-- Smart Fuel with adjustable warnings at connection and a separate 30% reserve.
-- Sensor discovery suggestions, remapping and recovery of matching source selections.
+- Smart Fuel with adjustable warnings at connection and a separate battery reserve.
+- Alerts for low battery and low receiver voltage, on from the start.
+- One page for every telemetry sensor, with suggestions, remapping and recovery of matching source selections.
 - Current and elapsed flight time at minimum pack voltage.
 - Receiver signal and voltage readings, transmitter battery and a timer.
 - Configurable lower deck: a custom source, RPM, electrical input power,
@@ -23,16 +24,17 @@ See the [illustrated configuration guide](Configuration.md) or the
 
 ## Installation
 
-Back up the ETHOS models and **all** of `/scripts/` first. Download [VoltDeck-2026.12-v2.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v2/VoltDeck-2026.12-v2.zip) from the [release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v2).
+Back up the ETHOS models and **all** of `/scripts/` first. Download [VoltDeck-2026.12-v3.zip](https://github.com/bliatun-code/VoltDeck/releases/download/voltdeck-2026.12-v3/VoltDeck-2026.12-v3.zip) from the [release assets](https://github.com/bliatun-code/VoltDeck/releases/tag/voltdeck-2026.12-v3).
 
 - In **FrSky Suite → Lua library → Install Lua Scripts**, select the complete ZIP and click **Install scripts**.
 - For manual installation, extract all six files into `/scripts/VoltDeck/`. Keep both Lua files together.
 
 Restart ETHOS after installation.
-On first installation, create a full-screen widget area and select **VoltDeck**. Select your model's
-telemetry sources, battery type, capacity and cell count in the widget configuration.
+On first installation, create a full-screen widget area and select **VoltDeck**. Choose your model's
+sensors in **Sensor setup**, then set chemistry, capacity and cell count under **Battery**.
+Check **RX voltage limit** under **Alerts** against your receiver supply.
 Open **Configure widget** from the widget menu and check the version at the top.
-Suite displays this release as **26.12.2**.
+Suite displays this release as **26.12.3**.
 If Suite's installed entry has not refreshed, leave and reopen **Lua library**.
 
 If the widget still shows an older version after restarting, reconnect the radio,
@@ -40,7 +42,7 @@ remove only `/scripts/VoltDeck/main.luac` and restart ETHOS again.
 
 ## Display style and model picture
 
-Deck pairs a vertical battery indicator with pack voltage, current and capacity. Hide the picture to see the 30% reserve. Digital puts input power and current first. When live power is already shown, the lower power row can show the peak and scale.
+Deck pairs a vertical battery indicator with pack voltage, current and capacity. Hide the picture to see your battery reserve. Digital puts input power and current first. When live power is already shown, the lower power row can show the peak and scale.
 
 **Image source** is independent in both styles: **Selected model**, **Image file** or **Hidden**. Hidden gives the picture area to larger readings. In Deck, a selected model picture keeps the familiar composition. A failed image keeps its area and shows the error; missing telemetry also retains instrument positions.
 
@@ -50,11 +52,11 @@ Choose a full-screen area if the widget shows **Full screen required**. The app 
 
 ## Upgrading and rollback
 
-Keep the widget and saved settings on the model. Older models retain their battery method. Smart Fuel and blank battery fields use VD9. Custom start thresholds use VD10. November releases cannot read these formats. For rollback, restore the model and scripts from the same backup, including the exact original file pairs. See [backup and rollback](Configuration.md#backup-and-rollback).
+Keep the widget and saved settings on the model. Older models retain their battery method. Smart Fuel and blank battery fields use VD9. Custom start thresholds use VD10. A changed **Battery reserve** or **RX voltage limit**, or **Alert on estimate** or **Low RX voltage alert** turned off, uses VD11, which 2026.12-v2 cannot read. November releases cannot read VD9 or later. For rollback, restore the model and scripts from the same backup, including the exact original file pairs. See [backup and rollback](Configuration.md#backup-and-rollback).
 
 ## Sensor setup
 
-Discover sensors in ETHOS and open **Configure widget → Sensor setup**. Use **Suggest sensors** on a new model or **Remap sensors** to review and change existing links. A completely empty source list may offer **Source backup → Review... → Restore**. See [sensor setup](Configuration.md#sensor-setup) for details. Use individual source fields on 1.6.8.
+Discover sensors in ETHOS and open **Configure widget → Sensor setup**. Use **Suggest** on a new model or **Remap** to review and change existing links. Suggestions are not saved until you confirm. A completely empty source list may offer **Source backup → Review... → Restore**. See [sensor setup](Configuration.md#sensor-setup) for details. On 1.6.8 you pick each sensor yourself on the same page.
 
 ## Remaining battery
 
@@ -64,7 +66,7 @@ New setups start with Smart Fuel. Use a LiPo or LiHV and select voltage, current
 
 A zero start or a difference over 20 percentage points without a counter drop uses the lower estimate and the 70/50% start warnings. A yellow start can be accepted while disarmed. Red cannot. With consumption already recorded, differences above 10 through 20 points require **SMART REVIEW**. At 10 points or less, the check completes automatically.
 
-With valid voltage, the estimate can resume after loss of current or mAh if the counter holds or advances. A falling counter can still trigger **SMART BLOCKED**. Open **Accept battery...** for guidance. See [Smart Fuel](Configuration.md#smart-fuel) for start conditions, reconnecting the pack and enabling the separate reserve alert.
+With valid voltage, the estimate can resume after loss of current or mAh if the counter holds or advances. A falling counter can still trigger **SMART BLOCKED**. Open **Accept battery...** for guidance. See [Smart Fuel](Configuration.md#smart-fuel) for start conditions and reconnecting the pack.
 
 ### Consumed mAh
 
@@ -109,6 +111,10 @@ remaining battery charge. Missing readings are shown as dashes.
 The optional remaining-mAh display retains its own counter-reset guard with
 either method; accepting it requires a valid ARM OFF indication and does not
 change the main percentage. See the configuration guide for the readings required.
+
+## Alerts
+
+All alerts are on in a new setup, and an upgrade keeps an alert you turned off. **Battery reserve** sets both the low-battery sound and the battery colors. **Low RX voltage alert** sounds at or below **RX voltage limit**. The default of 4.5 V suits a 5 V supply, so set it for your own receiver supply. See [Alerts](Configuration.md#3-alerts). Keep the radio's own telemetry alarms.
 
 ## RPM, power and cell voltage
 

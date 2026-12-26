@@ -19,11 +19,11 @@ The [screenshots](images/README.md) come from the X20RS-EU simulator running ETH
 
 Choose **Appearance > Display style = Deck / Digital**, then **Image source = Image file / Selected model / Hidden**. These captures use Image file. Selected model uses the same picture area with the ETHOS model image. Only explicit Hidden reallocates that area; an image error does not. Deck is the default. Style and picture choices never change sources or calculation methods.
 
-Deck shows the remaining charge next to the vertical gauge. With **Hidden**, the 30% reserve is also visible. Digital shows input power and current first. Its lower power row can show peak watts and the scale when the main panel already shows live watts.
+Deck shows the remaining charge next to the vertical gauge. With **Hidden**, the battery reserve is also visible, here 30%. Digital shows input power and current first. Its lower power row can show peak watts and the scale when the main panel already shows live watts.
 
 ## Choices in the app
 
-Open the widget menu and choose **Configure widget > Appearance**. **Display style** and **Image source** are independent. Set source pickers to telemetry actually discovered on your radio; the illustrative readings do not assign sensors automatically.
+Open the widget menu and choose **Configure widget > Appearance**. **Display style** and **Image source** are independent. Choose the telemetry actually discovered on your radio in **Sensor setup**; the illustrative readings do not assign sensors automatically.
 
 <table>
 <tr>
@@ -32,7 +32,7 @@ Open the widget menu and choose **Configure widget > Appearance**. **Display sty
 </tr>
 </table>
 
-The main views use **Lower deck > Show = RPM + W + cell**, **Meter style = Retro LCD**, **Custom source = ESC temperature**, **Custom label = ESC TEMP**, **Custom position = 3**, **Custom min/max = 0/150**, **Decimals (-1 auto) = 0**, **Remaining from = Consumed mAh**, **mAh display = Remaining** and **RPM value = Measured RPM**. **RPM scale = Manual**, **RPM max = 12000** and **Watt max = 1500**. Chemistry and capacity are given below. With a picture/Digital, Custom occupies one of the three slots; Deck + Hidden also shows the cell field. Custom min/max, Decimals, RPM scale, RPM max and Watt max are under **Advanced settings**.
+The main views use **Lower deck > Show = RPM + W + cell**, **Meter style = Retro LCD**, **Custom value = ESC temperature** in Sensor setup, **Custom label = ESC TEMP**, **Custom position = 3**, **Custom min/max = 0/150**, **Decimals (-1 auto) = 0**, **Remaining from = Consumed mAh**, **mAh display = Remaining** and **RPM value = Measured RPM**. **RPM scale = Manual**, **RPM max = 12000** and **Watt max = 1500**. Chemistry and capacity are given below. With a picture/Digital, Custom occupies one of the three slots; Deck + Hidden also shows the cell field. Custom min/max, Decimals, RPM scale, RPM max and Watt max are under **Advanced settings**.
 
 ## Aircraft, readings and telemetry
 
@@ -259,7 +259,7 @@ On a new model, choose LiPo or LiHV, capacity and series cells. Select pack volt
 
 ### Other methods
 
-Read the percentage at the right. **Consumed mAh** gives 81%, the **% sensor** reports 78% and the **Voltage estimate** gives 56% under load. The separate remaining capacity stays at 2680 mAh in all three examples because it uses the same consumption counter.
+Read the percentage at the right. **Consumed mAh** gives 81%, the **Percent sensor** reports 78% and the **Voltage estimate** gives 56% under load. The separate remaining capacity stays at 2680 mAh in all three examples because it uses the same consumption counter.
 
 <details>
 <summary>Consumed mAh</summary>
@@ -275,7 +275,7 @@ Read the percentage at the right. **Consumed mAh** gives 81%, the **% sensor** r
 
 ![Percent sensor](images/native-voltdeck-battery-method-2.png)
 
-**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = % sensor** · **mAh display = Remaining** · **RPM value = Measured RPM**.
+**Display style = Digital** · **Image source = Hidden** · **Lower deck > Show = RPM + W + cell** · **Meter style = Retro LCD** · **Remaining from = Percent sensor** · **mAh display = Remaining** · **RPM value = Measured RPM**.
 
 </details>
 
@@ -365,7 +365,7 @@ The two ticks below the model show peak motor speed (9,300 rpm) and power (872 W
 
 ## Missing data and warnings
 
-During a telemetry gap, **NO PACK VOLTAGE** and dashes replace live readings. The recorded peaks remain visible. The second screen shows **LOW BATTERY** at 22%, with 726 mAh left in the 3300 mAh pack.
+During a telemetry gap, **NO PACK VOLTAGE** and dashes replace live readings. The recorded peaks remain visible. The second screen shows **LOW BATTERY** at 22%, with 726 mAh left in the 3300 mAh pack. The third shows **LOW RX VOLTAGE** when the receiver gets 4.4 V and the limit is 4.5 V.
 
 <details>
 <summary>Configured source unavailable</summary>
@@ -385,10 +385,19 @@ During a telemetry gap, **NO PACK VOLTAGE** and dashes replace live readings. Th
 
 </details>
 
+<details>
+<summary>Low receiver voltage</summary>
+
+![Low receiver voltage at 4.4 V](images/low-rx-voltage.png)
+
+**Display style = Deck** · **Image source = Image file** · **Lower deck > Show = RPM + Watts** · **Low RX voltage alert = ON** · **RX voltage limit = 4.5 V**.
+
+</details>
+
 ## Other choices and source dependencies
 
 This gallery covers the distinct display choices, rather than every combination of arbitrary colors, sensor names and readings. **Radio theme / Black / Custom**, an accent color and optional font can be set independently. Leave Font file (**Advanced settings**) blank for native ETHOS fonts. Full screen means the radio’s complete LCD, including at a lower resolution.
 
-Battery types are **Lipo / LiHV / Li-ion / LiFe**. RPM scaling can be manual or follow motor KV and the pack; a KV estimate is labelled and is not a measurement. Meter limits, red zone, Custom unit/decimals, RF profiles, alerts and flight logging are covered in the configuration guide.
+**Chemistry** can be **LiPo / LiHV / Li-ion / LiFe**. RPM scaling can be manual or follow motor KV and the pack; a KV estimate is labelled and is not a measurement. Meter limits, red zone, Custom unit/decimals, RF profiles, alerts and flight logging are covered in the configuration guide.
 
 Inactive fields retain their values. A source may still be required for calculation, alarm or logging when a display is hidden. Missing measurements remain unknown, not zero or full. The actual Synthetic preview warning remains intact; turn Preview off for normal use. See the [configuration guide](Configuration.md) for the complete field reference and [NOTICE](../NOTICE.md) for aircraft artwork.

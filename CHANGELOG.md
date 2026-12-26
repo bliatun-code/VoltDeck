@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12-v3 - 2026-12-26
+
+- Choose every telemetry sensor in one place, Sensor setup. **Suggest** and **Remap** fill the same fields, and their suggestions are saved only when you confirm.
+- Low-battery sound is on by default, also with Smart Fuel and voltage estimates. **Battery reserve** can be set from 1 to 90% and also sets the battery colors.
+- New alert for low receiver voltage, on by default at 4.5 V. Set **RX voltage limit** for your receiver supply.
+- Fixed a Lua error when saving suggested sensors with Advanced settings on.
+- Some menu names have changed. **Battery type** is now **Chemistry**, **RF signals** is **RF limits**, **RF graph 1/2** is **Log RF1/RF2** and **Reset counter** is **Reset flight count**.
+- Existing models keep their sensors and settings. The update turns on **Alert on estimate**. A changed reserve or RX limit, or **Alert on estimate** or **Low RX voltage alert** turned off, is saved as VD11. 2026.12-v2 cannot read that format. See [backup and rollback](docs/Configuration.md#backup-and-rollback).
+
 ## 2026.12-v2 - 2026-12-20
 
 - On custom backgrounds, Deck now draws the battery outline and terminal with or without a model picture.
@@ -39,7 +48,6 @@
 - Require a fresh ten-second check after a changed floor; retain consumption, counter-reset protection, timers, sessions and flight counts.
 - Read existing VD5/VD6/VD7 settings and save the new field in VD8, keeping native VD4 source order. Back up model/settings before upgrading; v10 cannot read VD8.
 - Retain existing voltage/telemetry checks, method-specific ARM policy, display layouts, alarms and logging.
-
 
 ## 2026.10-v10 - release, 2026-10-29
 
